@@ -1,0 +1,112 @@
+import { useRef, useState } from 'react';
+import fireConfetti from './confetti';
+import { WHEEL_PRIZES } from '@/config';
+
+type Phase = 'idle' | 'spinning' | 'result';
+
+export default function WheelTab() {
+  const [rotation, setRotation] = useState(0);
+  const [phase, setPhase] = useState<Phase>('idle');
+  const [result, setResult] = useState<string | null>(null);
+  const spinningRef = useRef(false);
+
+  const count = WHEEL_PRIZES.length;
+  const segment = 360 / count;
+
+  const spin = () => {
+    if (spinningRef.current) return;
+    spinningRef.current = true;
+    setPhase('spinning');
+    setResult(null);
+
+    const winnerIndex = Math.floor(Math.random() * count);
+    const turns = 5 + Math.floor(Math.random() * 3);
+    // Pointer sits at the top; land so the winning wedge centers under it.
+    const winnerAngle = winnerIndex * segment + segment / 2;
+    const target = rotation + turns * 360 + (360 - winnerAngle - (rotation % 360));
+
+    setRotation(target);
+
+    setTimeout(() => {
+      spinningRef.current = false;
+      setPhase('result');
+      setResult(`${WHEEL_PRIZES[winnerIndex].emoji} ${WHEEL_PRIZES[winnerIndex].label}`);
+      fireConfetti(0.5, 0.5, 80);
+    }, 4300);
+  };
+
+  const gradient = WHEEL_PRIZES.map(
+    (p, i) => `${p.color} ${i * segment}deg ${(i + 1) * segment}deg`
+  ).join(', ');
+
+  return (
+    <div className="flex flex-col items-center gap-6 px-5 pt-safe">
+      <div className="pt-safe text-center">
+        <p className="font-body text-[11px] font-bold uppercase tracking-[0.3em] text-gold-400/80">
+          Feeling lucky
+        </p>
+        <h2 className="font-display mt-1 text-3xl font-bold text-white">Spin the Vibe</h2>
+        <p className="font-body mt-1.5 text-sm text-white/60">
+          Give it a whirl and do what the wheel says.
+        </p>
+      </div>
+
+      <div className="relative mt-2 flex items-center justify-center">
+        {/* Pointer */}
+        <div className="absolute -top-2 z-10 h-0 w-0 border-x-[12px] border-t-[20px] border-x-transparent border-t-gold-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]" />
+        <button
+          onClick={spin}
+          disabled={phase === 'spinning'}
+          aria-label="Spin the wheel"
+          className="relative block h-72 w-72 rounded-full border-8 border-gold-400/80 shadow-[0_0_50px_rgba(255,209,102,0.25)] transition-transform active:scale-95 sm:h-80 sm:w-80"
+          style={{
+            background: `conic-gradient(${gradient})`,
+            transform: `rotate(${rotation}deg)`,
+            transition: 'transform 4.2s cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
+        >
+          {WHEEL_PRIZES.map((p, i) => (
+            <span
+              key={p.label}
+              className="absolute left-1/2 top-3 text-xl drop-shadow"
+              style={{
+                transform: `translateX(-50%) rotate(${i * segment + segment / 2}deg) translateY(0)`,
+                transformOrigin: `50% ${136 - 12}px`,
+              }}
+            >
+              {p.emoji}
+            </span>
+          ))}
+          <span className="font-display absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-night-900 bg-gold-400 text-sm font-bold text-night-950">
+            SPIN
+          </span>
+        </button>
+      </div>
+
+      <div className="flex min-h-[5.5rem] w-full max-w-sm flex-col items-center justify-center gap-3 text-center">
+        {phase === 'result' && result && (
+          <div className="w-full animate-pop-in rounded-2xl border border-gold-400/40 bg-night-800/90 p-5">
+            <p className="font-body text-xs uppercase tracking-widest text-gold-400/80">
+              The wheel says
+            </p>
+            <p className="font-display mt-1 text-lg font-semibold text-white">{result}</p>
+          </div>
+        )}
+        {phase === 'spinning' && (
+          <p className="font-body text-sm text-white/60">Round and round...</p>
+        )}
+        {phase === 'idle' && (
+          <p className="font-body text-sm text-white/50">Tap the wheel to spin</p>
+        )}
+        {phase !== 'spinning' && phase !== 'idle' && (
+          <button
+            onClick={spin}
+            className="font-display rounded-full bg-gradient-to-r from-coral-500 to-gold-500 px-8 py-3 font-semibold text-night-950 shadow-lg transition-transform duration-200 active:scale-95"
+          >
+            Spin Again
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}

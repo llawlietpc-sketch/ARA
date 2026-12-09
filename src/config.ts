@@ -1,0 +1,173 @@
+/**
+ * BIRTHDAY APP CONFIG
+ * -------------------
+ * Edit everything personal in this one file: names, notes, jokes,
+ * roasts, memories, coupons, and wheel prizes.
+ * No other files need to be touched.
+ */
+
+export const APP = {
+  friendName: 'RITWICK',
+  yourName: 'ADITYA',
+  title: 'Happy Birthday, Alex!',
+  /** Shown under the hero title on the Celebrate tab */
+  tagline: 'Another trip around the sun, and you are still my favorite person to laugh with.',
+};
+
+/** The glowing VIP badge under the main heading. */
+export const VIP_BADGE = 'Official Birthday of Aditya ,the dumbest person alive 🎅👑';
+
+/** The heartfelt note revealed after blowing out the candles. */
+export const BIRTHDAY_NOTE = `Dear Aditya,
+
+Happiest of birthdays to you, Santa ki badi behen! I hope today feels like a giant hug wrapped in cake and confetti.
+
+Thank you for being the kind of friend who shows up — for the adventures, the dumb jokes, and the late-night talks that fix everything. Santa may deliver once a year, but you deliver chaos and joy all twelve months.
+
+Here is to another year of you being absolutely, unapologetically you.
+
+Love,
+Jamie`;
+
+/** Popups shown when she tries to press the runaway "Reject Birthday" button. */
+export const REJECT_TOASTS: string[] = [
+  'Nice try, Santa ki badi behen — aging is mandatory!',
+  'Error 404: Youth not found',
+  "Too slow! Even Santa can't stop the clock!",
+  'Request denied by the North Pole High Court',
+  'Rejection failed. Birthday resistance is futile.',
+  'Elves are laughing at you right now',
+];
+
+/** The dramatic fake system alert shown while the wish is "processing". */
+export const NORTH_POLE_ALERT = {
+  title: '⚠ NORTH POLE SYSTEM ALERT ⚠',
+  lines: [
+    'Scanning North Pole records...',
+    'Warning: Santa ki badi behen level reached!',
+    'Deploying emergency festive confetti...',
+  ],
+};
+
+/** Cycled by the "Generate Honest Birthday Fact" button. */
+export const ROASTS: string[] = [
+  'Breaking News: Santa called — he wants his gift-giving title back, Santa ki badi behen!',
+  "Why does Santa only work one night a year? Because Santa ki badi behen handles the rest of the year's drama.",
+  'Age update: Officially senior enough to give Santa life advice.',
+  'Warning: Approaching North Pole VIP status. Sleigh parking reserved for Santa ki badi behen.',
+  'Statistically, you are now too old to understand new TikTok trends.',
+  "You're not getting older, you're just increasing in collectible value (like an antique).",
+  'Congrats on surviving another trip around the sun without adult supervision!',
+];
+
+export interface Memory {
+  emoji: string;
+  title: string;
+  /** Shown on the back of the card after it flips */
+  caption: string;
+  date: string;
+}
+
+/** The flip-cards on the Memories tab. */
+export const MEMORIES: Memory[] = [
+  {
+    emoji: '🍕',
+    title: 'The Great Pizza Incident',
+    caption:
+      'Remember when we tried to split "the perfect" pizza and somehow invented the concept of topping anarchy? Never change.',
+    date: 'Summer 2023',
+  },
+  {
+    emoji: '🚗',
+    title: 'Road Trip Radio',
+    caption:
+      'That one song played on repeat for 4 hours and we still are not sorry. The car karaoke era was unmatched.',
+    date: 'March 2024',
+  },
+  {
+    emoji: '🎮',
+    title: '2 A.M. Game Marathon',
+    caption:
+      'The night we promised "one more level" and the sun came up instead. Zero regrets, mild dehydration.',
+    date: 'August 2024',
+  },
+  {
+    emoji: '😂',
+    title: 'The Inside Joke',
+    caption:
+      'It is not even funny anymore. That is exactly why we still laugh at it every single time.',
+    date: 'Always',
+  },
+  {
+    emoji: '🎅👑',
+    title: 'The Legend of Santa ki Badi Behen',
+    caption:
+      'The day the nickname was born, history was made, and Santa officially got a big sister to answer to. Neither of us remembers who started it — both of us refuse to stop. Long live the legend. 🎅👑',
+    date: 'Since Forever',
+  },
+];
+
+export interface Coupon {
+  id: string;
+  emoji: string;
+  title: string;
+  description: string;
+  /** Tiny joke terms shown under each coupon */
+  finePrint: string;
+}
+
+/** The gift vouchers on the Coupons tab. Claimed state is saved on the device. */
+export const COUPONS: Coupon[] = [
+  {
+    id: 'wish-pass',
+    emoji: '🎅👑',
+    title: 'Official "Santa ki Badi Behen" Wish Pass',
+    description: 'Redeemable for 1 gift of your choice (no sleigh required).',
+    finePrint: '*Must be redeemed before Santa finds out',
+  },
+  {
+    id: 'coffee',
+    emoji: '☕',
+    title: '1 Free Coffee Run',
+    description: 'Redeem any time. Extra shot included, no judging your order.',
+    finePrint: "*Valid only if you admit I'm the funnier friend",
+  },
+  {
+    id: 'movie',
+    emoji: '🍿',
+    title: 'Movie Night Pick',
+    description: 'You choose the film. Even the bad one. Especially the bad one.',
+    finePrint: '*Expires in 5 minutes unless you buy me snacks',
+  },
+  {
+    id: 'dinner',
+    emoji: '🎂',
+    title: 'Birthday Dinner on Me',
+    description: 'Dessert included. Naturally. Obviously. Non-negotiable.',
+    finePrint: '*Sleigh tolls and elf gratuities not included',
+  },
+];
+
+/** Extra joke terms shown at the bottom of the Coupons tab. */
+export const COUPON_TERMS: string[] = [
+  '*Coupons are legally binding in the North Pole only.',
+  '*Santa acts as witness. Disputes go straight to the elves.',
+  '*Unlimited redemptions for the birthday royalty, obviously.',
+];
+
+export interface WheelPrize {
+  label: string;
+  emoji: string;
+  /** Color for the wheel segment */
+  color: string;
+}
+
+/** The 6 wedges on the Spin the Vibe wheel. */
+export const WHEEL_PRIZES: WheelPrize[] = [
+  { label: 'Send a silly selfie', emoji: '🤳', color: '#f97316' },
+  { label: "Pick tonight's song", emoji: '🎵', color: '#facc15' },
+  { label: 'Get a free dessert', emoji: '🍰', color: '#22c55e' },
+  { label: 'Tell an embarrassing story', emoji: '🙈', color: '#f472b6' },
+  { label: 'Instant hug or high-five', emoji: '🤗', color: '#38bdf8' },
+  { label: 'Wildcard choice', emoji: '🃏', color: '#a78bfa' },
+];
