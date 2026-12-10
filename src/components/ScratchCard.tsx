@@ -5,6 +5,7 @@ import type { Coupon } from '@/config';
 
 interface ScratchCardProps {
   coupon: Coupon;
+  number: number;
   claimed: boolean;
   onRedeem: (id: string) => void;
 }
@@ -20,7 +21,7 @@ const BRUSH = 26;
  * Interactive scratch-card: a metallic gold foil canvas covers the prize.
  * Swiping erases the foil; past 45% scratched it fully clears itself.
  */
-export default function ScratchCard({ coupon, claimed, onRedeem }: ScratchCardProps) {
+export default function ScratchCard({ coupon, number, claimed, onRedeem }: ScratchCardProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [progress, setProgress] = useState(0);
   const revealed = progress > 0.45 || claimed;
@@ -115,11 +116,16 @@ export default function ScratchCard({ coupon, claimed, onRedeem }: ScratchCardPr
   return (
     <div className="relative w-full overflow-hidden rounded-2xl border border-night-600 bg-night-800">
       <div className="flex items-center gap-4 p-5">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-night-700 text-3xl">
+        <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-night-700 text-3xl">
           {coupon.emoji}
+          <span className="font-display absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-gold-400 text-[9px] font-bold text-night-950">
+            {String(number).padStart(2, '0')}
+          </span>
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-display text-lg font-semibold text-paper">{coupon.title}</p>
+          <p className="font-display text-lg font-semibold text-paper">
+            Coupon #{String(number).padStart(2, '0')} · {coupon.title}
+          </p>
           <p className="font-body mt-0.5 text-xs leading-relaxed text-silver/70">
             {coupon.description}
           </p>

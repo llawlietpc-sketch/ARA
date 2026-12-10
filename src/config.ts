@@ -186,6 +186,14 @@ export const COUPON_TERMS: string[] = [
   '*Unlimited redemptions for the birthday royalty, obviously.',
 ];
 
+/** How claiming works — shown as a numbered rule card on the Coupons tab. */
+export const COUPON_RULES: string[] = [
+  'Every coupon has a number (#01 to #04). When you want to use one, tell Aditya the number.',
+  'Once you redeem it here, it is stamped "Claimed" and marked as used — one use per coupon.',
+  'To claim, just say the magic words: "Redeeming coupon number __!" and watch it happen.',
+  'Coupons never expire, but the fine print still applies. Obviously.',
+];
+
 export interface WheelPrize {
   label: string;
   emoji: string;

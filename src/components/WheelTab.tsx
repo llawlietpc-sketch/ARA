@@ -45,12 +45,14 @@ export default function WheelTab() {
   return (
     <div className="flex flex-col items-center gap-6 px-5">
       <div className="pt-safe text-center">
-        <p className="font-body text-[11px] font-bold uppercase tracking-[0.3em] text-gold-400/80">
-          Feeling lucky
+        <p className="font-body text-[11px] font-bold uppercase tracking-[0.3em] text-coral-400/90">
+          Dare Time
         </p>
-        <h2 className="font-display mt-1 text-3xl font-bold text-paper">Spin the Vibe</h2>
+        <h2 className="font-display mt-1 text-3xl font-bold text-paper">
+          Spin the Dare Wheel 🔥
+        </h2>
         <p className="font-body mt-1.5 text-sm text-silver/70">
-          Give it a whirl and do what the wheel says.
+          No escaping. No excuses. The wheel decides your fate.
         </p>
       </div>
 
@@ -89,8 +91,8 @@ export default function WheelTab() {
       <div className="flex min-h-[5.5rem] w-full max-w-sm flex-col items-center justify-center gap-3 text-center">
         {phase === 'result' && result && (
           <div className="animate-pop-in w-full rounded-2xl border border-gold-400/40 bg-night-800 p-5">
-            <p className="font-body text-xs uppercase tracking-widest text-gold-400/80">
-              The wheel says
+            <p className="font-body text-xs uppercase tracking-widest text-coral-400/90">
+              Your dare
             </p>
             <p className="font-display mt-1 text-lg font-semibold text-paper">{result}</p>
           </div>
@@ -99,7 +101,7 @@ export default function WheelTab() {
           <p className="font-body text-sm text-silver/60">Round and round...</p>
         )}
         {phase === 'idle' && (
-          <p className="font-body text-sm text-silver/60">Tap the wheel to spin</p>
+          <p className="font-body text-sm text-silver/60">Tap the wheel to accept your dare</p>
         )}
         {phase !== 'spinning' && phase !== 'idle' && (
           <button
