@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Cake from './Cake';
 import RunawayButton from './RunawayButton';
 import RoastGenerator from './RoastGenerator';
+import BirthdayPhoto from './BirthdayPhoto';
 import LifeStats from './LifeStats';
 import fireConfetti, { useWelcomeBurst } from './confetti';
 import { playBlow, playTap } from '@/sounds';
@@ -90,6 +91,8 @@ export default function CelebrateTab() {
           {APP.tagline}
         </p>
       </div>
+
+      <BirthdayPhoto />
 
       <LifeStats />
 

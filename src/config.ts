@@ -15,6 +15,16 @@ export const APP = {
 };
 
 /** Fun real-time life stats shown on the home screen. */
+/** The birthday meme shown as a pop-out hero card. */
+export const BIRTHDAY_PHOTO = {
+  src: '/friend-photo.jpg',
+  alt: 'Two smiling dogs celebrating a happy birthday',
+  eyebrow: 'North Pole evidence file',
+  title: 'Birthday energy: officially unleashed.',
+  closedCaption: 'Tap the evidence file to make it pop.',
+  openCaption: 'Exhibit A has been opened. The dogs approve.',
+};
+
 export const LIFE_STATS = {
   /** Her birthday as YYYY-MM-DD — drives the live counters */
   birthDate: '2002-01-01',
@@ -203,10 +213,34 @@ export interface WheelPrize {
 
 /** The 6 wedges on the Spin the Vibe wheel. */
 export const WHEEL_PRIZES: WheelPrize[] = [
-  { label: 'Send a silly selfie', emoji: '🤳', color: '#f97316' },
-  { label: "Pick tonight's song", emoji: '🎵', color: '#facc15' },
-  { label: 'Get a free dessert', emoji: '🍰', color: '#22c55e' },
-  { label: 'Tell an embarrassing story', emoji: '🙈', color: '#f472b6' },
-  { label: 'Instant hug or high-five', emoji: '🤗', color: '#38bdf8' },
-  { label: 'Wildcard choice', emoji: '🃏', color: '#a78bfa' },
+  {
+    label: 'Send a voice note explaining Santa\'s HR complaint',
+    emoji: '🎙️',
+    color: '#f97316',
+  },
+  {
+    label: 'Let the birthday friend choose your profile picture for 10 minutes',
+    emoji: '🖼️',
+    color: '#facc15',
+  },
+  {
+    label: 'Order dessert and review it like a dramatic food critic',
+    emoji: '🍰',
+    color: '#22c55e',
+  },
+  {
+    label: 'Tell your most embarrassing story in movie-trailer voice',
+    emoji: '🎬',
+    color: '#f472b6',
+  },
+  {
+    label: 'Give Santa ki badi behen a 30-second acceptance speech',
+    emoji: '🏆',
+    color: '#38bdf8',
+  },
+  {
+    label: 'Wildcard: obey one harmless North Pole command',
+    emoji: '🃏',
+    color: '#a78bfa',
+  },
 ];
