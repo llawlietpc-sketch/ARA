@@ -1,19 +1,47 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BIRTHDAY_PHOTO } from '@/config';
-import { playReveal } from '@/sounds';
+import { playReveal, playTap } from '@/sounds';
+
+type Countdown = 1 | 2 | 3;
 
 export default function BirthdayPhoto() {
   const [popped, setPopped] = useState(false);
+  const [countdown, setCountdown] = useState<Countdown | null>(null);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => {
+    return () => timers.current.forEach((timer) => window.clearTimeout(timer));
+  }, []);
 
   const reveal = () => {
-    setPopped(true);
-    playReveal();
+    if (countdown !== null) return;
+    timers.current.forEach((timer) => window.clearTimeout(timer));
+    setPopped(false);
+    setCountdown(3);
+    playTap();
+
+    timers.current = [
+      window.setTimeout(() => {
+        setCountdown(2);
+        playTap();
+      }, 600),
+      window.setTimeout(() => {
+        setCountdown(1);
+        playTap();
+      }, 1200),
+      window.setTimeout(() => {
+        setCountdown(null);
+        setPopped(true);
+        playReveal();
+      }, 1800),
+    ];
   };
 
   return (
     <button
       type="button"
       onClick={reveal}
+      disabled={countdown !== null}
       className={`photo-card group relative w-full max-w-sm overflow-hidden rounded-3xl border border-gold-400/50 bg-night-800 p-2 text-left shadow-[0_18px_50px_rgba(0,0,0,0.35)] ${
         popped ? 'photo-card-popped' : ''
       }`}
@@ -34,12 +62,24 @@ export default function BirthdayPhoto() {
             {BIRTHDAY_PHOTO.title}
           </p>
           <p className="font-body mt-1 text-xs text-silver/80">
-            {popped ? BIRTHDAY_PHOTO.openCaption : BIRTHDAY_PHOTO.closedCaption}
+            {countdown !== null
+              ? 'North Pole reveal sequence starting...'
+              : popped
+                ? BIRTHDAY_PHOTO.openCaption
+                : BIRTHDAY_PHOTO.closedCaption}
           </p>
         </div>
+
+        {countdown !== null && (
+          <div className="absolute inset-0 flex items-center justify-center bg-night-950/55 backdrop-blur-[2px]">
+            <span key={countdown} className="countdown-number font-display text-7xl font-bold text-gold-400">
+              {countdown}
+            </span>
+          </div>
+        )}
       </div>
       <span className="absolute right-5 top-5 rounded-full border border-gold-400/50 bg-night-950/80 px-2.5 py-1 text-xs font-bold text-gold-400 backdrop-blur">
-        {popped ? 'OPENED' : 'TAP ME'}
+        {countdown !== null ? 'LOADING' : popped ? 'OPENED' : 'TAP ME'}
       </span>
     </button>
   );

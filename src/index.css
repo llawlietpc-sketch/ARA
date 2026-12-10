@@ -128,6 +128,26 @@ body {
   animation: loadBar 2s linear forwards;
 }
 
+@keyframes countdownPop {
+  0% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+}
+
+.countdown-number {
+  animation: countdownPop 0.55s ease-out both;
+  text-shadow: 0 0 30px rgba(251, 191, 36, 0.7);
+}
+
 /* One interaction-only photo lift */
 .photo-card {
   transform: rotate(-1deg);
@@ -162,7 +182,8 @@ body {
   .smoke,
   .load-bar,
   .animate-shake,
-  .red-flash {
+  .red-flash,
+  .countdown-number {
     animation: none;
   }
 }

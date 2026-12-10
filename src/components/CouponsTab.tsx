@@ -56,7 +56,7 @@ function CouponCard({ coupon, number, claimed, onRedeem }: CouponCardProps & { n
         {claimed ? (
           <div className="flex shrink-0 animate-stamp items-center justify-center rounded-lg border-2 border-coral-500 px-2 py-1">
             <span className="font-display text-xs font-bold uppercase tracking-wider text-coral-500">
-              Claimed
+              Used
             </span>
           </div>
         ) : (
@@ -67,9 +67,17 @@ function CouponCard({ coupon, number, claimed, onRedeem }: CouponCardProps & { n
             }}
             className="font-display shrink-0 rounded-xl bg-coral-500 px-4 py-2 text-sm font-semibold text-paper transition-transform duration-200 active:scale-90"
           >
-            Redeem
+            Claim
           </button>
         )}
+      </div>
+      <div className="flex items-center justify-between border-t border-night-600 px-5 py-2.5">
+        <span className={`font-body text-[10px] font-bold uppercase tracking-widest ${claimed ? 'text-coral-400' : 'text-gold-400'}`}>
+          {claimed ? 'Used once' : 'Ready to claim'}
+        </span>
+        <span className="font-body text-[10px] text-silver/50">
+          {claimed ? `Coupon #${String(number).padStart(2, '0')} redeemed` : `Say: Redeem #${String(number).padStart(2, '0')}`}
+        </span>
       </div>
       {!claimed && (
         <div className="absolute inset-y-0 left-1/2 w-px border-l border-dashed border-night-600" />
@@ -126,9 +134,21 @@ export default function CouponsTab() {
         />
       ))}
 
-      <p className="font-body pb-2 text-xs text-silver/50">
-        {claimed.length} of {COUPONS.length} claimed
-      </p>
+      <div className="w-full max-w-sm rounded-2xl border border-night-600 bg-night-800 p-4">
+        <div className="mb-2 flex items-center justify-between">
+          <p className="font-display text-sm font-semibold text-paper">Coupon progress</p>
+          <p className="font-body text-xs font-bold text-gold-400">{claimed.length}/{COUPONS.length}</p>
+        </div>
+        <div className="h-2 overflow-hidden rounded-full bg-night-600">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-coral-500 to-gold-400 transition-[width] duration-300"
+            style={{ width: `${(claimed.length / COUPONS.length) * 100}%` }}
+          />
+        </div>
+        <p className="font-body mt-2 text-xs text-silver/60">
+          {claimed.length === COUPONS.length ? 'All birthday privileges have been activated.' : `${COUPONS.length - claimed.length} birthday privilege${COUPONS.length - claimed.length === 1 ? '' : 's'} still waiting.`}
+        </p>
+      </div>
       <div className="w-full max-w-sm rounded-2xl border border-gold-400/30 bg-night-800 p-4">
         <p className="font-display text-xs font-bold uppercase tracking-widest text-gold-400">
           How to Claim
