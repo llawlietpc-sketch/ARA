@@ -1,14 +1,13 @@
 import { useRef, useState } from 'react';
 import fireConfetti from './confetti';
 import ErrorAlert from './ErrorAlert';
+import { playError } from '@/sounds';
 import { REJECT_TOASTS } from '@/config';
 
 interface Offset {
   x: number;
   y: number;
 }
-
-const RED_COLORS = ['#ef4444', '#ff7e5f', '#f97316', '#ffffff'];
 
 function randomToast(): string {
   return REJECT_TOASTS[Math.floor(Math.random() * REJECT_TOASTS.length)];
@@ -35,7 +34,8 @@ export default function RunawayButton() {
     while (next === lastToast.current) next = randomToast();
     lastToast.current = next;
     setToast(next);
-    fireConfetti(0.5, 0.35, 30, RED_COLORS);
+    playError();
+    fireConfetti(0.5, 0.35, 30, ['#ef4444', '#ff7e5f', '#f97316', '#ffffff']);
   };
 
   return (
@@ -47,7 +47,7 @@ export default function RunawayButton() {
           e.preventDefault();
           dodge();
         }}
-        className={`font-display z-30 rounded-full border-2 border-dashed border-red-500/70 bg-red-950/70 px-4 py-2.5 text-xs font-bold text-red-200 shadow-[0_0_20px_rgba(239,68,68,0.25)] ${
+        className={`font-display z-30 rounded-full border-2 border-dashed border-red-500/70 bg-red-950/70 px-4 py-2.5 text-xs font-bold text-red-200 shadow-[0_0_20px_rgba(239,68,68,0.3)] ${
           escaped ? 'fixed' : 'self-center'
         }`}
         style={escaped ? { left: escaped.x, top: escaped.y, position: 'fixed' } : undefined}

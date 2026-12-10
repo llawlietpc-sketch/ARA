@@ -32,7 +32,7 @@ export default function ParticleBackground() {
   return (
     <div className="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
       <div className="absolute inset-0 bg-gradient-to-b from-night-800 via-night-900 to-night-950" />
-      <div className="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-night-600/30 blur-3xl" />
+      <div className="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-gold-400/[0.04] blur-3xl" />
       {STARS.map((s, i) => (
         <span
           key={i}

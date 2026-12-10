@@ -5,22 +5,24 @@ export default {
     extend: {
       colors: {
         night: {
-          950: '#120722',
-          900: '#1a0b2e',
-          800: '#251240',
-          700: '#331a55',
-          600: '#452570',
+          950: '#09090B',
+          900: '#0C0C0F',
+          800: '#18181B',
+          700: '#1F1F23',
+          600: '#27272A',
         },
         gold: {
-          300: '#ffe08a',
-          400: '#ffd166',
-          500: '#f7c04a',
+          300: '#FCD34D',
+          400: '#FBBF24',
+          500: '#F59E0B',
         },
         coral: {
-          400: '#ff8f7a',
-          500: '#ff7e5f',
-          600: '#f26a4b',
+          400: '#FB7185',
+          500: '#F43F5E',
+          600: '#E11D48',
         },
+        paper: '#FAFAFA',
+        silver: '#D4D4D8',
       },
       fontFamily: {
         display: ['Fredoka', 'system-ui', 'sans-serif'],

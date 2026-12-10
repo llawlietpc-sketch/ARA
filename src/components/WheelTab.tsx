@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import fireConfetti from './confetti';
+import { playReveal, playTap } from '@/sounds';
 import { WHEEL_PRIZES } from '@/config';
 
 type Phase = 'idle' | 'spinning' | 'result';
@@ -15,6 +16,7 @@ export default function WheelTab() {
 
   const spin = () => {
     if (spinningRef.current) return;
+    playTap();
     spinningRef.current = true;
     setPhase('spinning');
     setResult(null);
@@ -31,6 +33,7 @@ export default function WheelTab() {
       spinningRef.current = false;
       setPhase('result');
       setResult(`${WHEEL_PRIZES[winnerIndex].emoji} ${WHEEL_PRIZES[winnerIndex].label}`);
+      playReveal();
       fireConfetti(0.5, 0.5, 80);
     }, 4300);
   };
@@ -40,13 +43,13 @@ export default function WheelTab() {
   ).join(', ');
 
   return (
-    <div className="flex flex-col items-center gap-6 px-5 pt-safe">
+    <div className="flex flex-col items-center gap-6 px-5">
       <div className="pt-safe text-center">
         <p className="font-body text-[11px] font-bold uppercase tracking-[0.3em] text-gold-400/80">
           Feeling lucky
         </p>
-        <h2 className="font-display mt-1 text-3xl font-bold text-white">Spin the Vibe</h2>
-        <p className="font-body mt-1.5 text-sm text-white/60">
+        <h2 className="font-display mt-1 text-3xl font-bold text-paper">Spin the Vibe</h2>
+        <p className="font-body mt-1.5 text-sm text-silver/70">
           Give it a whirl and do what the wheel says.
         </p>
       </div>
@@ -58,7 +61,7 @@ export default function WheelTab() {
           onClick={spin}
           disabled={phase === 'spinning'}
           aria-label="Spin the wheel"
-          className="relative block h-72 w-72 rounded-full border-8 border-gold-400/80 shadow-[0_0_50px_rgba(255,209,102,0.25)] transition-transform active:scale-95 sm:h-80 sm:w-80"
+          className="relative block h-72 w-72 rounded-full border-8 border-gold-400/80 shadow-[0_0_50px_rgba(251,191,36,0.2)] transition-transform active:scale-95 sm:h-80 sm:w-80"
           style={{
             background: `conic-gradient(${gradient})`,
             transform: `rotate(${rotation}deg)`,
@@ -77,7 +80,7 @@ export default function WheelTab() {
               {p.emoji}
             </span>
           ))}
-          <span className="font-display absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-night-900 bg-gold-400 text-sm font-bold text-night-950">
+          <span className="font-display absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-night-950 bg-gold-400 text-sm font-bold text-night-950">
             SPIN
           </span>
         </button>
@@ -85,23 +88,23 @@ export default function WheelTab() {
 
       <div className="flex min-h-[5.5rem] w-full max-w-sm flex-col items-center justify-center gap-3 text-center">
         {phase === 'result' && result && (
-          <div className="w-full animate-pop-in rounded-2xl border border-gold-400/40 bg-night-800/90 p-5">
+          <div className="animate-pop-in w-full rounded-2xl border border-gold-400/40 bg-night-800 p-5">
             <p className="font-body text-xs uppercase tracking-widest text-gold-400/80">
               The wheel says
             </p>
-            <p className="font-display mt-1 text-lg font-semibold text-white">{result}</p>
+            <p className="font-display mt-1 text-lg font-semibold text-paper">{result}</p>
           </div>
         )}
         {phase === 'spinning' && (
-          <p className="font-body text-sm text-white/60">Round and round...</p>
+          <p className="font-body text-sm text-silver/60">Round and round...</p>
         )}
         {phase === 'idle' && (
-          <p className="font-body text-sm text-white/50">Tap the wheel to spin</p>
+          <p className="font-body text-sm text-silver/60">Tap the wheel to spin</p>
         )}
         {phase !== 'spinning' && phase !== 'idle' && (
           <button
             onClick={spin}
-            className="font-display rounded-full bg-gradient-to-r from-coral-500 to-gold-500 px-8 py-3 font-semibold text-night-950 shadow-lg transition-transform duration-200 active:scale-95"
+            className="font-display rounded-xl bg-coral-500 px-8 py-3 font-semibold text-paper transition-transform duration-200 active:scale-95"
           >
             Spin Again
           </button>

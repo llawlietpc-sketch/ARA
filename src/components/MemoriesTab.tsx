@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import fireConfetti from './confetti';
+import SecretVault from './SecretVault';
+import { playTap } from '@/sounds';
 import { MEMORIES, type Memory } from '@/config';
 
 function MemoryCard({ memory }: { memory: Memory }) {
@@ -9,7 +11,10 @@ function MemoryCard({ memory }: { memory: Memory }) {
     <button
       onClick={() => {
         setFlipped((f) => !f);
-        if (!flipped) fireConfetti(0.5, 0.7, 50);
+        if (!flipped) {
+          playTap();
+          fireConfetti(0.5, 0.7, 50);
+        }
       }}
       className="group h-56 w-full max-w-sm text-left"
       style={{ perspective: '1000px' }}
@@ -24,25 +29,25 @@ function MemoryCard({ memory }: { memory: Memory }) {
       >
         {/* Front */}
         <div
-          className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-gold-400/25 bg-gradient-to-br from-night-700 to-night-800 p-6 shadow-lg"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl border border-night-600 bg-night-800 p-6"
           style={{ backfaceVisibility: 'hidden' }}
         >
           <span className="text-5xl transition-transform duration-300 group-hover:scale-110">
             {memory.emoji}
           </span>
-          <p className="font-display text-center text-lg font-semibold text-white">
+          <p className="font-display text-center text-lg font-semibold text-paper">
             {memory.title}
           </p>
-          <p className="font-body text-xs uppercase tracking-widest text-gold-400/80">
+          <p className="font-body text-xs font-bold uppercase tracking-widest text-gold-400/80">
             Tap to reveal
           </p>
         </div>
         {/* Back */}
         <div
-          className="absolute inset-0 flex flex-col justify-between rounded-3xl border border-coral-500/40 bg-gradient-to-br from-coral-600/90 to-night-800 p-6 shadow-lg"
+          className="absolute inset-0 flex flex-col justify-between rounded-2xl border border-coral-500/50 bg-gradient-to-br from-coral-600/90 to-night-800 p-6"
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
-          <p className="font-body text-[15px] leading-relaxed text-white">
+          <p className="font-body text-[15px] leading-relaxed text-paper">
             {memory.caption}
           </p>
           <p className="font-body text-right text-xs font-bold uppercase tracking-widest text-gold-300">
@@ -61,14 +66,20 @@ export default function MemoriesTab() {
         <p className="font-body text-[11px] font-bold uppercase tracking-[0.3em] text-gold-400/80">
           Looking back
         </p>
-        <h2 className="font-display mt-1 text-3xl font-bold text-white">Memories</h2>
-        <p className="font-body mt-1.5 text-sm text-white/60">
+        <h2 className="font-display mt-1 text-3xl font-bold text-paper">Memories</h2>
+        <p className="font-body mt-1.5 text-sm text-silver/70">
           The greatest hits. Tap a card to flip it.
         </p>
       </div>
       {MEMORIES.map((m) => (
         <MemoryCard key={m.title} memory={m} />
       ))}
+      <div className="flex w-full flex-col items-center gap-3 pb-4">
+        <p className="font-body mt-3 text-[11px] font-bold uppercase tracking-[0.3em] text-coral-400/80">
+          Classified
+        </p>
+        <SecretVault />
+      </div>
     </div>
   );
 }

@@ -14,6 +14,37 @@ export const APP = {
   tagline: 'Another trip around the sun, and you are still my favorite person to laugh with.',
 };
 
+/** Fun real-time life stats shown on the home screen. */
+export const LIFE_STATS = {
+  /** Her birthday as YYYY-MM-DD — drives the live counters */
+  birthDate: '2002-01-01',
+  /** Estimated cups of chai/coffee per day of her life */
+  chaiPerDay: 2,
+  labels: {
+    days: 'Days Survived',
+    chai: 'Cups of Chai / Coffee',
+    authority: 'Badi Behen Authority Level',
+  },
+};
+
+/** The locked "Top Secret North Pole File" on the Memories tab. */
+export const SECRET_VAULT = {
+  title: 'Top Secret North Pole File (Locked)',
+  passcode: '1234',
+  hint: 'Hint: 1-2-3-4… even the elves could guess it. Try her birth year for bonus style points.',
+  letter: `CLASSIFIED — CLEARANCE LEVEL: BADI BEHEN
+
+This file confirms what the North Pole has suspected all along:
+
+1. Santa does not run Christmas. He delegates it to his big sister.
+2. The naughty list is actually just a list of people who annoyed her.
+3. Reindeer fly out of pure respect.
+
+Reward for opening this file: one unlimited VIP letter of appreciation —
+you are, and always will be, the official Santa ki Badi Behen.
+Handle with cake.`,
+};
+
 /** The glowing VIP badge under the main heading. */
 export const VIP_BADGE = 'Official Birthday of Aditya ,the dumbest person alive 🎅👑';
 
