@@ -1,154 +1,194 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import ScratchCard from './ScratchCard';
+import RedeemModal from './RedeemModal';
 import { playTap } from '@/sounds';
-import { COUPONS, COUPON_RULES, COUPON_TERMS, type Coupon } from '@/config';
+import { COUPONS, COUPON_RULES, COUPON_TERMS, GIFT_PASS_SYSTEM, type Coupon } from '@/config';
 
 const STORAGE_KEY = 'birthday-coupons-claimed';
-const SCRATCH_ID = 'wish-pass';
 
-function loadClaimed(): string[] {
+type Filter = 'all' | 'available' | 'claimed';
+
+type ClaimRecord = {
+  claimedAt: string;
+};
+
+type Claims = Record<string, ClaimRecord>;
+
+function loadClaims(): Claims {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.map(String) : [];
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      const now = new Date().toISOString();
+      return Object.fromEntries(parsed.map((id) => [String(id), { claimedAt: now }]));
+    }
+    if (parsed && typeof parsed === 'object') return parsed as Claims;
+    return {};
   } catch {
-    return [];
+    return {};
   }
 }
 
-interface CouponCardProps {
-  coupon: Coupon;
-  claimed: boolean;
-  onRedeem: (id: string) => void;
+function saveClaims(claims: Claims) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(claims));
+  } catch {
+    // The in-memory state still keeps the pass usable for this session.
+  }
 }
 
-function CouponCard({ coupon, number, claimed, onRedeem }: CouponCardProps & { number: number }) {
-  return (
-    <div
-      className={`relative w-full max-w-sm overflow-hidden rounded-2xl border transition-colors duration-300 ${
-        claimed ? 'border-night-600 bg-night-800/60 opacity-90' : 'border-night-600 bg-night-800'
-      }`}
-    >
-      <div className="flex items-center gap-4 p-5">
-        <div
-          className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-3xl ${
-            claimed ? 'bg-night-700' : 'bg-night-700'
-          }`}
-        >
-          {coupon.emoji}
-          <span className="font-display absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-gold-400 text-[9px] font-bold text-night-950">
-            {String(number).padStart(2, '0')}
-          </span>
-        </div>
-        <div className="min-w-0 flex-1">
-          <p
-            className={`font-display text-lg font-semibold ${claimed ? 'text-silver/60' : 'text-paper'}`}
-          >
-            Coupon #{String(number).padStart(2, '0')} · {coupon.title}
-          </p>
-          <p className="font-body mt-0.5 text-xs leading-relaxed text-silver/70">
-            {coupon.description}
-          </p>
-          <p className="font-body mt-1 text-[10px] italic leading-snug text-gold-400/60">
-            {coupon.finePrint}
-          </p>
-        </div>
-        {claimed ? (
-          <div className="flex shrink-0 animate-stamp items-center justify-center rounded-lg border-2 border-coral-500 px-2 py-1">
-            <span className="font-display text-xs font-bold uppercase tracking-wider text-coral-500">
-              Used
-            </span>
-          </div>
-        ) : (
-          <button
-            onClick={() => {
-              playTap();
-              onRedeem(coupon.id);
-            }}
-            className="font-display shrink-0 rounded-xl bg-coral-500 px-4 py-2 text-sm font-semibold text-paper transition-transform duration-200 active:scale-90"
-          >
-            Claim
-          </button>
-        )}
-      </div>
-      <div className="flex items-center justify-between border-t border-night-600 px-5 py-2.5">
-        <span className={`font-body text-[10px] font-bold uppercase tracking-widest ${claimed ? 'text-coral-400' : 'text-gold-400'}`}>
-          {claimed ? 'Used once' : 'Ready to claim'}
-        </span>
-        <span className="font-body text-[10px] text-silver/50">
-          {claimed ? `Coupon #${String(number).padStart(2, '0')} redeemed` : `Say: Redeem #${String(number).padStart(2, '0')}`}
-        </span>
-      </div>
-      {!claimed && (
-        <div className="absolute inset-y-0 left-1/2 w-px border-l border-dashed border-night-600" />
-      )}
-    </div>
-  );
+function statusFor(coupon: Coupon, claims: Claims, revealed: Set<string>) {
+  if (claims[coupon.id]) return 'Redeemed' as const;
+  if (revealed.has(coupon.id)) return 'Unclaimed' as const;
+  return 'Scratch to Reveal' as const;
 }
 
 export default function CouponsTab() {
-  const [claimed, setClaimed] = useState<string[]>(loadClaimed);
+  const [claims, setClaims] = useState<Claims>(loadClaims);
+  const [revealed, setRevealed] = useState<Set<string>>(
+    () => new Set(Object.keys(loadClaims()))
+  );
+  const [filter, setFilter] = useState<Filter>('all');
+  const [pendingCoupon, setPendingCoupon] = useState<Coupon | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const redeem = (id: string) => {
-    const next = [...new Set([...claimed, id])];
-    setClaimed(next);
+  const redeemedCount = Object.keys(claims).length;
+  const visibleCoupons = useMemo(
+    () =>
+      COUPONS.filter((coupon) => {
+        if (filter === 'claimed') return Boolean(claims[coupon.id]);
+        if (filter === 'available') return !claims[coupon.id];
+        return true;
+      }),
+    [claims, filter]
+  );
+
+  const reveal = (id: string) => {
+    setRevealed((current) => new Set(current).add(id));
+  };
+
+  const confirmRedeem = () => {
+    if (!pendingCoupon) return;
+    const nextClaims = {
+      ...claims,
+      [pendingCoupon.id]: { claimedAt: new Date().toISOString() },
+    };
+    setClaims(nextClaims);
+    saveClaims(nextClaims);
+    setPendingCoupon(null);
+    setRevealed((current) => new Set(current).add(pendingCoupon.id));
+  };
+
+  const copyReceipt = async (coupon: Coupon) => {
+    const message = `${GIFT_PASS_SYSTEM.receiptPrefix} ${coupon.title} [${coupon.passCode}]!`;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      await navigator.clipboard.writeText(message);
+      setCopiedId(coupon.id);
+      window.setTimeout(() => setCopiedId(null), 1800);
     } catch {
-      // storage unavailable; state still updates for this session
+      setCopiedId(null);
     }
   };
 
-  const scratchIndex = COUPONS.findIndex((c) => c.id === SCRATCH_ID);
-  const scratchCoupon = COUPONS[scratchIndex];
-  const otherCoupons = COUPONS.filter((c) => c.id !== SCRATCH_ID);
+  const resetDemo = () => {
+    if (!window.confirm('Reset all redeemed passes for testing?')) return;
+    setClaims({});
+    setRevealed(new Set());
+    setCopiedId(null);
+    saveClaims({});
+  };
 
   return (
     <div className="flex flex-col items-center gap-5 px-5 pt-safe">
-      <div className="pt-safe text-center">
-        <p className="font-body text-[11px] font-bold uppercase tracking-[0.3em] text-gold-400/80">
-          Spend wisely
-        </p>
-        <h2 className="font-display mt-1 text-3xl font-bold text-paper">Birthday Coupons</h2>
-        <p className="font-body mt-1.5 text-sm text-silver/70">
-          Yours to spend. Claimed ones stay saved.
-        </p>
-      </div>
-
-      {scratchCoupon && (
-        <ScratchCard
-          coupon={scratchCoupon}
-          number={scratchIndex + 1}
-          claimed={claimed.includes(SCRATCH_ID)}
-          onRedeem={redeem}
+      {pendingCoupon && (
+        <RedeemModal
+          coupon={pendingCoupon}
+          onConfirm={confirmRedeem}
+          onCancel={() => setPendingCoupon(null)}
         />
       )}
 
-      {otherCoupons.map((c) => (
-        <CouponCard
-          key={c.id}
-          coupon={c}
-          number={COUPONS.indexOf(c) + 1}
-          claimed={claimed.includes(c.id)}
-          onRedeem={redeem}
-        />
-      ))}
-
-      <div className="w-full max-w-sm rounded-2xl border border-night-600 bg-night-800 p-4">
-        <div className="mb-2 flex items-center justify-between">
-          <p className="font-display text-sm font-semibold text-paper">Coupon progress</p>
-          <p className="font-body text-xs font-bold text-gold-400">{claimed.length}/{COUPONS.length}</p>
-        </div>
-        <div className="h-2 overflow-hidden rounded-full bg-night-600">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-coral-500 to-gold-400 transition-[width] duration-300"
-            style={{ width: `${(claimed.length / COUPONS.length) * 100}%` }}
-          />
-        </div>
-        <p className="font-body mt-2 text-xs text-silver/60">
-          {claimed.length === COUPONS.length ? 'All birthday privileges have been activated.' : `${COUPONS.length - claimed.length} birthday privilege${COUPONS.length - claimed.length === 1 ? '' : 's'} still waiting.`}
+      <div className="pt-safe w-full max-w-sm text-center">
+        <p className="font-body text-[11px] font-bold uppercase tracking-[0.3em] text-gold-400/80">
+          North Pole privileges
+        </p>
+        <h2 className="font-display mt-1 text-3xl font-bold text-paper">
+          {GIFT_PASS_SYSTEM.title}
+        </h2>
+        <p className="font-body mt-1.5 text-sm text-silver/70">
+          Scratch, reveal, and spend your birthday powers wisely.
         </p>
       </div>
+
+      <div className="w-full max-w-sm rounded-2xl border border-night-600 bg-night-800 p-4">
+        <div className="flex items-center justify-between">
+          <p className="font-display text-sm font-semibold text-paper">
+            {GIFT_PASS_SYSTEM.couponsLabel}
+          </p>
+          <p className="font-display text-lg font-bold text-gold-400">
+            {redeemedCount} / {COUPONS.length}
+          </p>
+        </div>
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-night-600">
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-coral-500 to-gold-400 transition-[width] duration-300"
+            style={{ width: `${(redeemedCount / COUPONS.length) * 100}%` }}
+          />
+        </div>
+        <div className="mt-4 flex gap-2" role="tablist" aria-label="Filter gift passes">
+          {([
+            ['all', `All ${COUPONS.length}`],
+            ['available', 'Available'],
+            ['claimed', 'Claimed'],
+          ] as const).map(([value, label]) => (
+            <button
+              type="button"
+              key={value}
+              role="tab"
+              aria-selected={filter === value}
+              onClick={() => {
+                playTap();
+                setFilter(value);
+              }}
+              className={`font-display flex-1 rounded-full px-2 py-2 text-xs font-semibold transition-colors ${
+                filter === value
+                  ? 'bg-gold-400 text-night-950'
+                  : 'bg-night-900 text-silver/70 hover:text-paper'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {visibleCoupons.length > 0 ? (
+        visibleCoupons.map((coupon) => (
+          <ScratchCard
+            key={coupon.id}
+            coupon={coupon}
+            number={COUPONS.indexOf(coupon) + 1}
+            status={statusFor(coupon, claims, revealed)}
+            revealed={revealed.has(coupon.id)}
+            claimed={Boolean(claims[coupon.id])}
+            claimedAt={claims[coupon.id]?.claimedAt}
+            copied={copiedId === coupon.id}
+            onReveal={reveal}
+            onRedeemRequest={setPendingCoupon}
+            onCopyReceipt={copyReceipt}
+          />
+        ))
+      ) : (
+        <div className="w-full max-w-sm rounded-2xl border border-night-600 bg-night-800 p-6 text-center">
+          <p className="text-3xl">🎅📁</p>
+          <p className="font-display mt-2 text-lg font-semibold text-paper">No passes here</p>
+          <p className="font-body mt-1 text-sm text-silver/70">
+            The North Pole folder is empty. Try another filter.
+          </p>
+        </div>
+      )}
+
       <div className="w-full max-w-sm rounded-2xl border border-gold-400/30 bg-night-800 p-4">
         <p className="font-display text-xs font-bold uppercase tracking-widest text-gold-400">
           How to Claim
@@ -156,14 +196,13 @@ export default function CouponsTab() {
         <ol className="mt-2 space-y-1.5">
           {COUPON_RULES.map((rule, i) => (
             <li key={rule} className="font-body flex gap-2 text-xs leading-relaxed text-silver/80">
-              <span className="font-display shrink-0 font-bold text-gold-400/80">
-                {i + 1}.
-              </span>
+              <span className="font-display shrink-0 font-bold text-gold-400/80">{i + 1}.</span>
               {rule}
             </li>
           ))}
         </ol>
       </div>
+
       <div className="w-full max-w-sm rounded-2xl border border-night-600 bg-night-800 p-4">
         <p className="font-body text-[10px] font-bold uppercase tracking-widest text-silver/50">
           Terms & Conditions
@@ -174,6 +213,14 @@ export default function CouponsTab() {
           </p>
         ))}
       </div>
+
+      <button
+        type="button"
+        onClick={resetDemo}
+        className="font-body mb-4 text-[10px] text-silver/35 underline decoration-dotted underline-offset-4 transition-colors hover:text-silver/70"
+      >
+        Reset Demo (For Testing)
+      </button>
     </div>
   );
 }

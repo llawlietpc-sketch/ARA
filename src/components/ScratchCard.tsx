@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import fireConfetti from './confetti';
 import { playReveal, playTap } from '@/sounds';
 import type { Coupon } from '@/config';
@@ -6,8 +6,14 @@ import type { Coupon } from '@/config';
 interface ScratchCardProps {
   coupon: Coupon;
   number: number;
+  status: 'Unclaimed' | 'Scratch to Reveal' | 'Redeemed';
+  revealed: boolean;
   claimed: boolean;
-  onRedeem: (id: string) => void;
+  claimedAt?: string;
+  copied?: boolean;
+  onReveal: (id: string) => void;
+  onRedeemRequest: (coupon: Coupon) => void;
+  onCopyReceipt: (coupon: Coupon) => void;
 }
 
 interface Point {
@@ -15,23 +21,34 @@ interface Point {
   y: number;
 }
 
-const BRUSH = 26;
+const BRUSH = 30;
 
-/**
- * Interactive scratch-card: a metallic gold foil canvas covers the prize.
- * Swiping erases the foil; past 45% scratched it fully clears itself.
- */
-export default function ScratchCard({ coupon, number, claimed, onRedeem }: ScratchCardProps) {
+function passNumber(number: number): string {
+  return String(number).padStart(2, '0');
+}
+
+/** Lightweight foil interaction shared by all four gift passes. */
+export default function ScratchCard({
+  coupon,
+  number,
+  status,
+  revealed,
+  claimed,
+  claimedAt,
+  copied,
+  onReveal,
+  onRedeemRequest,
+  onCopyReceipt,
+}: ScratchCardProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [progress, setProgress] = useState(0);
-  const revealed = progress > 0.45 || claimed;
   const drawing = useRef(false);
+  const moved = useRef(false);
   const last = useRef<Point | null>(null);
-  const checked = useRef(false);
+  const clearedEnough = useRef(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || revealed) return;
+    if (!canvas || revealed || claimed) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const { width, height } = canvas.getBoundingClientRect();
     canvas.width = width * dpr;
@@ -40,36 +57,41 @@ export default function ScratchCard({ coupon, number, claimed, onRedeem }: Scrat
     if (!ctx) return;
     ctx.scale(dpr, dpr);
 
-    // Metallic gold foil
-    const grad = ctx.createLinearGradient(0, 0, width, height);
-    grad.addColorStop(0, '#8a6d1d');
-    grad.addColorStop(0.25, '#d4af37');
-    grad.addColorStop(0.5, '#f5d76e');
-    grad.addColorStop(0.75, '#d4af37');
-    grad.addColorStop(1, '#8a6d1d');
-    ctx.fillStyle = grad;
+    const foil = ctx.createLinearGradient(0, 0, width, height);
+    foil.addColorStop(0, '#8a6d1d');
+    foil.addColorStop(0.22, '#d4af37');
+    foil.addColorStop(0.5, '#f5d76e');
+    foil.addColorStop(0.78, '#d4af37');
+    foil.addColorStop(1, '#8a6d1d');
+    ctx.fillStyle = foil;
     ctx.fillRect(0, 0, width, height);
-
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.font = 'bold 13px Nunito, sans-serif';
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.font = 'bold 14px Nunito, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('SCRATCH HERE', width / 2, height / 2 - 6);
+    ctx.fillText('SCRATCH OR TAP', width / 2, height / 2 - 5);
     ctx.font = '11px Nunito, sans-serif';
-    ctx.fillStyle = 'rgba(0,0,0,0.3)';
-    ctx.fillText('to reveal your prize', width / 2, height / 2 + 12);
-  }, [revealed]);
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
+    ctx.fillText('to reveal your birthday privilege', width / 2, height / 2 + 15);
+  }, [revealed, claimed]);
 
-  const scratch = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    if (revealed) return;
+  const reveal = () => {
+    if (revealed || claimed) return;
+    playReveal();
+    fireConfetti(0.5, 0.55, 40);
+    onReveal(coupon.id);
+  };
+
+  const scratch = (event: React.PointerEvent<HTMLCanvasElement>) => {
+    if (revealed || claimed) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-
     const rect = canvas.getBoundingClientRect();
-    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+    const x = (event.clientX - rect.left) * (canvas.width / rect.width);
+    const y = (event.clientY - rect.top) * (canvas.height / rect.height);
 
+    moved.current = true;
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineWidth = BRUSH * (canvas.width / rect.width);
     ctx.lineCap = 'round';
@@ -83,94 +105,125 @@ export default function ScratchCard({ coupon, number, claimed, onRedeem }: Scrat
       ctx.fill();
     }
     last.current = { x, y };
-
-    if (!checked.current) {
-      checked.current = true;
-      // Sample a sparse grid instead of reading every pixel
-      setTimeout(() => {
-        const { width, height } = canvas;
-        const data = ctx.getImageData(0, 0, width, height).data;
-        let clear = 0;
-        const total = 400;
-        for (let i = 0; i < total; i++) {
-          const px = Math.floor(Math.random() * width);
-          const py = Math.floor(Math.random() * height);
-          if (data[(py * width + px) * 4 + 3] === 0) clear++;
-        }
-        setProgress(clear / total);
-        checked.current = false;
-      }, 400);
-    }
   };
 
-  const finish = () => {
+  const finishScratch = () => {
+    if (!drawing.current) return;
     drawing.current = false;
     last.current = null;
-    if (progress > 0.45 && !claimed) {
-      playReveal();
-      fireConfetti(0.5, 0.55, 60);
-      onRedeem(coupon.id);
+    if (!moved.current) {
+      reveal();
+      return;
+    }
+    moved.current = false;
+    if (!clearedEnough.current) {
+      clearedEnough.current = true;
+      window.setTimeout(() => {
+        const canvas = canvasRef.current;
+        const ctx = canvas?.getContext('2d');
+        if (!canvas || !ctx) return;
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let clear = 0;
+        for (let i = 0; i < 300; i++) {
+          const px = Math.floor(Math.random() * canvas.width);
+          const py = Math.floor(Math.random() * canvas.height);
+          if (data[(py * canvas.width + px) * 4 + 3] === 0) clear++;
+        }
+        clearedEnough.current = false;
+        if (clear / 300 > 0.35) reveal();
+      }, 120);
     }
   };
 
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl border border-night-600 bg-night-800">
-      <div className="flex items-center gap-4 p-5">
+    <div className="relative w-full overflow-hidden rounded-2xl border border-gold-400/40 bg-night-800 shadow-[0_8px_30px_rgba(251,191,36,0.08)]">
+      <div className="flex items-start gap-4 p-5">
         <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-night-700 text-3xl">
           {coupon.emoji}
           <span className="font-display absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-gold-400 text-[9px] font-bold text-night-950">
-            {String(number).padStart(2, '0')}
+            {passNumber(number)}
           </span>
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-display text-lg font-semibold text-paper">
-            Coupon #{String(number).padStart(2, '0')} · {coupon.title}
-          </p>
-          <p className="font-body mt-0.5 text-xs leading-relaxed text-silver/70">
-            {coupon.description}
-          </p>
-        </div>
-        {claimed && (
-          <div className="flex shrink-0 animate-stamp items-center justify-center rounded-lg border-2 border-coral-500 px-2 py-1">
-            <span className="font-display text-xs font-bold uppercase tracking-wider text-coral-500">
-              Claimed
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <span className="font-body text-[10px] font-bold uppercase tracking-widest text-gold-400/80">
+              Gift Pass #{passNumber(number)}
+            </span>
+            <span
+              className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold uppercase tracking-wider ${
+                claimed
+                  ? 'bg-coral-500/15 text-coral-400'
+                  : revealed
+                    ? 'bg-gold-400/15 text-gold-400'
+                    : 'bg-night-600 text-silver/70'
+              }`}
+            >
+              {status}
             </span>
           </div>
+          <p className="font-display text-lg font-semibold leading-tight text-paper">
+            {coupon.title}
+          </p>
+        </div>
+      </div>
+
+      <div className="relative mx-5 mb-4 min-h-28 rounded-xl border border-night-600 bg-night-900 p-4">
+        <p className="font-body text-sm leading-relaxed text-silver">{coupon.description}</p>
+        <p className="font-body mt-2 text-[10px] italic leading-snug text-gold-400/70">
+          {coupon.finePrint}
+        </p>
+        {!revealed && !claimed && (
+          <canvas
+            ref={canvasRef}
+            className="absolute inset-0 h-full w-full cursor-pointer touch-none rounded-xl"
+            onPointerDown={(event) => {
+              drawing.current = true;
+              moved.current = false;
+              playTap();
+              scratch(event);
+            }}
+            onPointerMove={(event) => drawing.current && scratch(event)}
+            onPointerUp={finishScratch}
+            onPointerLeave={finishScratch}
+          />
         )}
       </div>
 
-      {/* Prize underneath the foil */}
-      <div className="mx-5 mb-5 flex h-20 items-center justify-center rounded-xl border border-gold-400/30 bg-night-900">
-        <p className="font-display text-lg font-bold text-gold-400">
-          🎉 {coupon.emoji} Prize Unlocked! 🎉
-        </p>
-      </div>
-
-      {!revealed && (
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 h-full w-full cursor-pointer touch-none rounded-2xl"
-          onPointerDown={(e) => {
-            drawing.current = true;
-            playTap();
-            scratch(e);
-          }}
-          onPointerMove={(e) => drawing.current && scratch(e)}
-          onPointerUp={finish}
-          onPointerLeave={finish}
-        />
-      )}
-      {revealed && !claimed && (
+      {claimed ? (
+        <div className="mx-5 mb-5 rounded-xl border border-coral-500/30 bg-coral-500/5 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="animate-stamp rounded-lg border-2 border-coral-500 px-2 py-1">
+              <span className="font-display text-xs font-bold uppercase tracking-widest text-coral-500">
+                Claimed
+              </span>
+            </div>
+            <div className="text-right">
+              <p className="font-display text-sm font-bold text-paper">{coupon.passCode}</p>
+              <p className="font-body text-[10px] text-silver/60">
+                {claimedAt ? new Date(claimedAt).toLocaleString() : 'Redeemed'}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onCopyReceipt(coupon)}
+            className="font-display mt-3 w-full rounded-xl border border-coral-500/40 bg-night-900 px-4 py-2.5 text-sm font-semibold text-coral-400 transition-colors hover:bg-coral-500/10 active:scale-[0.98]"
+          >
+            {copied ? 'Receipt Copied' : 'Copy Claim Receipt'}
+          </button>
+        </div>
+      ) : revealed ? (
         <button
-          onClick={() => {
-            playReveal();
-            fireConfetti(0.5, 0.55, 60);
-            onRedeem(coupon.id);
-          }}
-          className="font-display absolute inset-x-5 bottom-5 h-20 rounded-xl bg-coral-500 text-base font-semibold text-paper transition-transform duration-200 active:scale-[0.98]"
+          type="button"
+          onClick={() => onRedeemRequest(coupon)}
+          className="font-display mx-5 mb-5 block w-[calc(100%-2.5rem)] rounded-xl bg-coral-500 px-4 py-3 text-sm font-semibold text-paper transition-transform active:scale-[0.98]"
         >
-          Claim This Prize
+          Redeem Pass · {coupon.passCode}
         </button>
+      ) : (
+        <p className="font-body px-5 pb-5 text-center text-xs font-bold text-gold-400/80">
+          Scratch or tap the foil to unlock this pass
+        </p>
       )}
     </div>
   );

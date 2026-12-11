@@ -155,7 +155,25 @@ export interface Coupon {
   description: string;
   /** Tiny joke terms shown under each coupon */
   finePrint: string;
+  /** Editable receipt code shown after this pass is redeemed */
+  passCode: string;
 }
+
+/** Gift pass labels and serial numbers are kept here for easy editing. */
+export const GIFT_PASS_SYSTEM = {
+  title: 'Santa ki Badi Behen Gift Pass System',
+  confirmTitle: 'Spend this birthday privilege?',
+  confirmText: 'Are you sure you want to spend this Santa ki Badi Behen pass?',
+  confirmButton: 'Confirm & Claim',
+  receiptPrefix: '🎅 Santa ki Badi Behen just redeemed:',
+  couponsLabel: 'Passes Redeemed',
+  codes: {
+    wishPass: 'SANTA-SIS-01',
+    coffee: 'SANTA-SIS-02',
+    movie: 'SANTA-SIS-03',
+    dinner: 'SANTA-SIS-04',
+  },
+};
 
 /** The gift vouchers on the Coupons tab. Claimed state is saved on the device. */
 export const COUPONS: Coupon[] = [
@@ -165,6 +183,7 @@ export const COUPONS: Coupon[] = [
     title: 'Official "Santa ki Badi Behen" Wish Pass',
     description: 'Redeemable for 1 gift of your choice (no sleigh required).',
     finePrint: '*Must be redeemed before Santa finds out',
+    passCode: GIFT_PASS_SYSTEM.codes.wishPass,
   },
   {
     id: 'coffee',
@@ -172,6 +191,7 @@ export const COUPONS: Coupon[] = [
     title: '1 Free Coffee Run',
     description: 'Redeem any time. Extra shot included, no judging your order.',
     finePrint: "*Valid only if you admit I'm the funnier friend",
+    passCode: GIFT_PASS_SYSTEM.codes.coffee,
   },
   {
     id: 'movie',
@@ -179,6 +199,7 @@ export const COUPONS: Coupon[] = [
     title: 'Movie Night Pick',
     description: 'You choose the film. Even the bad one. Especially the bad one.',
     finePrint: '*Expires in 5 minutes unless you buy me snacks',
+    passCode: GIFT_PASS_SYSTEM.codes.movie,
   },
   {
     id: 'dinner',
@@ -186,6 +207,7 @@ export const COUPONS: Coupon[] = [
     title: 'Birthday Dinner on Me',
     description: 'Dessert included. Naturally. Obviously. Non-negotiable.',
     finePrint: '*Sleigh tolls and elf gratuities not included',
+    passCode: GIFT_PASS_SYSTEM.codes.dinner,
   },
 ];
 
