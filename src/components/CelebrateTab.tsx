@@ -6,7 +6,7 @@ import BirthdayPhoto from './BirthdayPhoto';
 import LifeStats from './LifeStats';
 import fireConfetti, { useWelcomeBurst } from './confetti';
 import { playBlow, playTap } from '@/sounds';
-import { APP, BIRTHDAY_NOTE, LIFE_STATS, NORTH_POLE_ALERT, VIP_BADGE } from '@/config';
+import { APP, BIRTHDAY_NOTE, LIFE_STATS, NORTH_POLE_ALERT, VIP_BADGE } from '@/birthdayConfig';
 
 function NorthPoleAlert() {
   return (

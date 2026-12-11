@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import fireConfetti from './confetti';
 import { playReveal, playTap } from '@/sounds';
-import { WHEEL_PRIZES } from '@/config';
+import { WHEEL_PRIZES } from '@/birthdayConfig';
 
 type Phase = 'idle' | 'spinning' | 'result';
 

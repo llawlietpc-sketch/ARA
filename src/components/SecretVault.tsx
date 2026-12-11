@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import fireConfetti from './confetti';
 import { playError, playReveal, playTap } from '@/sounds';
-import { SECRET_VAULT } from '@/config';
+import { SECRET_VAULT } from '@/birthdayConfig';
 
 export default function SecretVault() {
   const [unlocked, setUnlocked] = useState(false);

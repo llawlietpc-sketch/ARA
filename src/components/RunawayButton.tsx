@@ -2,7 +2,7 @@ import { useState } from 'react';
 import fireConfetti from './confetti';
 import ErrorAlert from './ErrorAlert';
 import { playError } from '@/sounds';
-import { REJECT_TOASTS } from '@/config';
+import { REJECT_TOASTS } from '@/birthdayConfig';
 
 function randomToast(): string {
   return REJECT_TOASTS[Math.floor(Math.random() * REJECT_TOASTS.length)];

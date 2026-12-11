@@ -2,7 +2,7 @@ import { useState } from 'react';
 import fireConfetti from './confetti';
 import SecretVault from './SecretVault';
 import { playTap } from '@/sounds';
-import { MEMORIES, type Memory } from '@/config';
+import { MEMORIES, type Memory } from '@/birthdayConfig';
 
 function MemoryCard({ memory }: { memory: Memory }) {
   const [flipped, setFlipped] = useState(false);

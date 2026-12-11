@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { LIFE_STATS } from '@/config';
+import { LIFE_STATS } from '@/birthdayConfig';
 
 function computeStats() {
   const birth = new Date(`${LIFE_STATS.birthDate}T00:00:00`);

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import fireConfetti from './confetti';
 import { playTap } from '@/sounds';
-import { ROASTS } from '@/config';
+import { ROASTS } from '@/birthdayConfig';
 
 export default function RoastGenerator() {
   const [index, setIndex] = useState<number | null>(null);

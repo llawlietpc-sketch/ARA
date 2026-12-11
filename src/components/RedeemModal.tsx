@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { playTap } from '@/sounds';
-import { GIFT_PASS_SYSTEM, type Coupon } from '@/config';
+import { GIFT_PASS_SYSTEM, type Coupon } from '@/birthdayConfig';
 
 interface RedeemModalProps {
   coupon: Coupon;

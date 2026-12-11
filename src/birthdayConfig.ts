@@ -1,11 +1,23 @@
 /**
- * BIRTHDAY APP CONFIG
- * -------------------
- * Edit everything personal in this one file: names, notes, jokes,
- * roasts, memories, coupons, and wheel prizes.
- * No other files need to be touched.
+ * BIRTHDAY CONFIG — EDIT THIS FILE FOR A NEW FRIEND
+ * -------------------------------------------------
+ * This is the only file you need to personalize. The app imports every
+ * name, message, joke, memory, coupon, pass code, and dare from here.
+ *
+ * Editing guide:
+ * 1. APP: change the friend's name, your name, and the home-page tagline.
+ * 2. BIRTHDAY_PHOTO: change the local image path and photo captions.
+ * 3. LIFE_STATS: set the friend's birth date and daily chai estimate.
+ * 4. SECRET_VAULT: set the four-digit passcode and hidden letter.
+ * 5. VIP_BADGE / BIRTHDAY_NOTE: personalize the badge and birthday letter.
+ * 6. REJECT_TOASTS / NORTH_POLE_ALERT / ROASTS: edit the comedy copy.
+ * 7. MEMORIES: replace the flip-card stories and dates.
+ * 8. GIFT_PASS_SYSTEM / COUPONS: edit pass labels, serial codes, phrases,
+ *    descriptions, and fine print.
+ * 9. WHEEL_PRIZES: replace the six Dare Time challenges.
  */
 
+/** 1. Personal identity and the home-page introduction. */
 export const APP = {
   friendName: 'RITWICK',
   yourName: 'ADITYA',
@@ -14,8 +26,7 @@ export const APP = {
   tagline: 'Another trip around the sun, and you are still my favorite person to laugh with.',
 };
 
-/** Fun real-time life stats shown on the home screen. */
-/** The birthday meme shown as a pop-out hero card. */
+/** 2. Birthday photo source and all photo reveal captions. */
 export const BIRTHDAY_PHOTO = {
   src: '/friend-photo.jpg',
   alt: 'Two smiling dogs celebrating a happy birthday',
@@ -27,6 +38,7 @@ export const BIRTHDAY_PHOTO = {
   popupHint: 'North Pole evidence unlocked · Tap to close',
 };
 
+/** 3. Life stats settings. Set birthDate to the friend's real birthday. */
 export const LIFE_STATS = {
   /** Her birthday as YYYY-MM-DD — drives the live counters */
   birthDate: '2002-01-01',
@@ -39,7 +51,7 @@ export const LIFE_STATS = {
   },
 };
 
-/** The locked "Top Secret North Pole File" on the Memories tab. */
+/** 4. Secret Vault passcode, hint, and hidden letter. */
 export const SECRET_VAULT = {
   title: 'Top Secret North Pole File (Locked)',
   passcode: '1234',
@@ -57,10 +69,10 @@ you are, and always will be, the official Santa ki Badi Behen.
 Handle with cake.`,
 };
 
-/** The glowing VIP badge under the main heading. */
+/** 5a. VIP badge text under the main heading. */
 export const VIP_BADGE = 'Official Birthday of Aditya ,the dumbest person alive 🎅👑';
 
-/** The heartfelt note revealed after blowing out the candles. */
+/** 5b. Heartfelt birthday letter revealed after the candle wish. */
 export const BIRTHDAY_NOTE = `Dear Aditya,
 
 Happiest of birthdays to you, Santa ki badi behen! I hope today feels like a giant hug wrapped in cake and confetti.
@@ -72,7 +84,7 @@ Here is to another year of you being absolutely, unapologetically you.
 Love,
 Jamie`;
 
-/** Popups shown when she tries to press the runaway "Reject Birthday" button. */
+/** 6a. Red Reject Birthday alert messages. */
 export const REJECT_TOASTS: string[] = [
   'Nice try, Santa ki badi behen — aging is mandatory!',
   'Error 404: Youth not found',
@@ -82,7 +94,7 @@ export const REJECT_TOASTS: string[] = [
   'Elves are laughing at you right now',
 ];
 
-/** The dramatic fake system alert shown while the wish is "processing". */
+/** 6b. Fake North Pole loading alert copy. */
 export const NORTH_POLE_ALERT = {
   title: '⚠ NORTH POLE SYSTEM ALERT ⚠',
   lines: [
@@ -92,7 +104,7 @@ export const NORTH_POLE_ALERT = {
   ],
 };
 
-/** Cycled by the "Generate Honest Birthday Fact" button. */
+/** 6c. Honest Birthday Fact roast messages. */
 export const ROASTS: string[] = [
   'Breaking News: Santa called — he wants his gift-giving title back, Santa ki badi behen!',
   "Why does Santa only work one night a year? Because Santa ki badi behen handles the rest of the year's drama.",
@@ -111,7 +123,7 @@ export interface Memory {
   date: string;
 }
 
-/** The flip-cards on the Memories tab. */
+/** 7. Memories and inside jokes for the flip-card deck. */
 export const MEMORIES: Memory[] = [
   {
     emoji: '🍕',
@@ -163,7 +175,7 @@ export interface Coupon {
   claimPhrase: string;
 }
 
-/** Gift pass labels and serial numbers are kept here for easy editing. */
+/** 8a. Gift pass headings, serial codes, and claim phrases. */
 export const GIFT_PASS_SYSTEM = {
   title: 'Santa ki Badi Behen Gift Pass System',
   confirmTitle: 'Spend this birthday privilege?',
@@ -185,7 +197,7 @@ export const GIFT_PASS_SYSTEM = {
   },
 };
 
-/** The gift vouchers on the Coupons tab. Claimed state is saved on the device. */
+/** 8b. Four gift pass perks and their humorous fine print. */
 export const COUPONS: Coupon[] = [
   {
     id: 'wish-pass',
@@ -225,14 +237,14 @@ export const COUPONS: Coupon[] = [
   },
 ];
 
-/** Extra joke terms shown at the bottom of the Coupons tab. */
+/** 8c. Shared gift pass terms and conditions. */
 export const COUPON_TERMS: string[] = [
   '*Coupons are legally binding in the North Pole only.',
   '*Santa acts as witness. Disputes go straight to the elves.',
   '*Unlimited redemptions for the birthday royalty, obviously.',
 ];
 
-/** How claiming works — shown as a numbered rule card on the Coupons tab. */
+/** 8d. Instructions shown in the How to Claim card. */
 export const COUPON_RULES: string[] = [
   'Scratch or tap a pass to reveal its perk, then press Redeem Pass when you are ready.',
   'Confirming the pass stamps it Redeemed and unlocks your personal Santa ki Badi Behen claim phrase.',
@@ -247,7 +259,7 @@ export interface WheelPrize {
   color: string;
 }
 
-/** The 6 wedges on the Spin the Vibe wheel. */
+/** 9. Six Dare Time challenges and their wedge colors. */
 export const WHEEL_PRIZES: WheelPrize[] = [
   {
     label: 'Send a voice note explaining Santa\'s HR complaint',

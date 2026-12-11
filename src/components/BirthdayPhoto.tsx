@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BIRTHDAY_PHOTO } from '@/config';
+import { BIRTHDAY_PHOTO } from '@/birthdayConfig';
 import { playBirthdaySong, playReveal, playTap } from '@/sounds';
 
 type Countdown = 1 | 2 | 3;

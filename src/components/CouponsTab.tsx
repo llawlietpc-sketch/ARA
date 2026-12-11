@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import ScratchCard from './ScratchCard';
 import RedeemModal from './RedeemModal';
 import { playCashRegister, playTap } from '@/sounds';
-import { COUPONS, COUPON_RULES, COUPON_TERMS, GIFT_PASS_SYSTEM, type Coupon } from '@/config';
+import { COUPONS, COUPON_RULES, COUPON_TERMS, GIFT_PASS_SYSTEM, type Coupon } from '@/birthdayConfig';
 
 const STORAGE_KEY = 'birthday-gift-passes-v3';
 

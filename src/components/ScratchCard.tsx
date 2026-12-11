@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import fireConfetti from './confetti';
 import { playScratch, playTap } from '@/sounds';
-import type { Coupon } from '@/config';
+import type { Coupon } from '@/birthdayConfig';
 
 interface ScratchCardProps {
   coupon: Coupon;

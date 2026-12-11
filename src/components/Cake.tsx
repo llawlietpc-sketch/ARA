@@ -1,4 +1,4 @@
-import { APP } from '@/config';
+import { APP } from '@/birthdayConfig';
 
 interface CakeProps {
   lit: boolean;
