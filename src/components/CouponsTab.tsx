@@ -4,12 +4,12 @@ import RedeemModal from './RedeemModal';
 import { playTap } from '@/sounds';
 import { COUPONS, COUPON_RULES, COUPON_TERMS, GIFT_PASS_SYSTEM, type Coupon } from '@/config';
 
-const STORAGE_KEY = 'birthday-coupons-claimed';
+const STORAGE_KEY = 'birthday-gift-passes-v2';
 
 type Filter = 'all' | 'available' | 'claimed';
 
 type ClaimRecord = {
-  claimedAt: string;
+  redeemed: true;
 };
 
 type Claims = Record<string, ClaimRecord>;
@@ -19,11 +19,22 @@ function loadClaims(): Claims {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
+    const validIds = new Set(COUPONS.map((coupon) => coupon.id));
     if (Array.isArray(parsed)) {
-      const now = new Date().toISOString();
-      return Object.fromEntries(parsed.map((id) => [String(id), { claimedAt: now }]));
+      return Object.fromEntries(
+        parsed
+          .map(String)
+          .filter((id) => validIds.has(id))
+          .map((id) => [id, { redeemed: true as const }])
+      );
     }
-    if (parsed && typeof parsed === 'object') return parsed as Claims;
+    if (parsed && typeof parsed === 'object') {
+      return Object.fromEntries(
+        Object.keys(parsed)
+          .filter((id) => validIds.has(id))
+          .map((id) => [id, { redeemed: true as const }])
+      );
+    }
     return {};
   } catch {
     return {};
@@ -46,9 +57,7 @@ function statusFor(coupon: Coupon, claims: Claims, revealed: Set<string>) {
 
 export default function CouponsTab() {
   const [claims, setClaims] = useState<Claims>(loadClaims);
-  const [revealed, setRevealed] = useState<Set<string>>(
-    () => new Set(Object.keys(loadClaims()))
-  );
+  const [revealed, setRevealed] = useState<Set<string>>(() => new Set());
   const [filter, setFilter] = useState<Filter>('all');
   const [pendingCoupon, setPendingCoupon] = useState<Coupon | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -70,9 +79,9 @@ export default function CouponsTab() {
 
   const confirmRedeem = () => {
     if (!pendingCoupon) return;
-    const nextClaims = {
+    const nextClaims: Claims = {
       ...claims,
-      [pendingCoupon.id]: { claimedAt: new Date().toISOString() },
+      [pendingCoupon.id]: { redeemed: true },
     };
     setClaims(nextClaims);
     saveClaims(nextClaims);
@@ -81,7 +90,7 @@ export default function CouponsTab() {
   };
 
   const copyReceipt = async (coupon: Coupon) => {
-    const message = `${GIFT_PASS_SYSTEM.receiptPrefix} ${coupon.title} [${coupon.passCode}]!`;
+    const message = `${GIFT_PASS_SYSTEM.receiptPrefix} ${coupon.title} [${coupon.passCode}]\nClaim phrase: ${coupon.claimPhrase}`;
     try {
       await navigator.clipboard.writeText(message);
       setCopiedId(coupon.id);
@@ -172,7 +181,6 @@ export default function CouponsTab() {
             status={statusFor(coupon, claims, revealed)}
             revealed={revealed.has(coupon.id)}
             claimed={Boolean(claims[coupon.id])}
-            claimedAt={claims[coupon.id]?.claimedAt}
             copied={copiedId === coupon.id}
             onReveal={reveal}
             onRedeemRequest={setPendingCoupon}

@@ -75,3 +75,22 @@ export function playError() {
 export function playReveal() {
   [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.2, 'triangle'));
 }
+
+/** Short synthesized Happy Birthday melody for the photo reveal. */
+export function playBirthdaySong() {
+  const melody = [
+    [392, 0.0],
+    [392, 0.22],
+    [440, 0.44],
+    [392, 0.66],
+    [523, 0.88],
+    [494, 1.1],
+    [392, 1.48],
+    [392, 1.7],
+    [440, 1.92],
+    [392, 2.14],
+    [587, 2.36],
+    [523, 2.58],
+  ] as const;
+  melody.forEach(([frequency, start]) => tone(frequency, start, 0.2, 'triangle', 0.1));
+}

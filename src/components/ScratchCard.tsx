@@ -9,7 +9,6 @@ interface ScratchCardProps {
   status: 'Unclaimed' | 'Scratch to Reveal' | 'Redeemed';
   revealed: boolean;
   claimed: boolean;
-  claimedAt?: string;
   copied?: boolean;
   onReveal: (id: string) => void;
   onRedeemRequest: (coupon: Coupon) => void;
@@ -34,7 +33,6 @@ export default function ScratchCard({
   status,
   revealed,
   claimed,
-  claimedAt,
   copied,
   onReveal,
   onRedeemRequest,
@@ -199,11 +197,12 @@ export default function ScratchCard({
             </div>
             <div className="text-right">
               <p className="font-display text-sm font-bold text-paper">{coupon.passCode}</p>
-              <p className="font-body text-[10px] text-silver/60">
-                {claimedAt ? new Date(claimedAt).toLocaleString() : 'Redeemed'}
-              </p>
+              <p className="font-body text-[10px] text-silver/60">Redeemed pass code</p>
             </div>
           </div>
+          <p className="font-body mt-3 rounded-lg bg-night-900 px-3 py-2 text-center text-[11px] font-bold uppercase tracking-wide text-gold-400">
+            {coupon.claimPhrase}
+          </p>
           <button
             type="button"
             onClick={() => onCopyReceipt(coupon)}

@@ -23,6 +23,8 @@ export const BIRTHDAY_PHOTO = {
   title: 'Birthday energy: officially unleashed.',
   closedCaption: 'Tap the evidence file to make it pop.',
   openCaption: 'Exhibit A has been opened. The dogs approve.',
+  popupTitle: 'Happy Birthday!',
+  popupHint: 'North Pole evidence unlocked · Tap to close',
 };
 
 export const LIFE_STATS = {
@@ -157,6 +159,8 @@ export interface Coupon {
   finePrint: string;
   /** Editable receipt code shown after this pass is redeemed */
   passCode: string;
+  /** Phrase to send after redeeming this pass */
+  claimPhrase: string;
 }
 
 /** Gift pass labels and serial numbers are kept here for easy editing. */
@@ -173,6 +177,12 @@ export const GIFT_PASS_SYSTEM = {
     movie: 'SANTA-SIS-03',
     dinner: 'SANTA-SIS-04',
   },
+  claimPhrases: {
+    wishPass: 'I AM ACCEPTING I AM SANTA KI BADI BEHEN',
+    coffee: 'I AM SANTA KI BADI BEHEN AND I ACCEPT THIS COFFEE',
+    movie: 'I AM SANTA KI BADI BEHEN AND I CHOOSE MOVIE NIGHT',
+    dinner: 'I AM SANTA KI BADI BEHEN AND I ACCEPT THIS DINNER',
+  },
 };
 
 /** The gift vouchers on the Coupons tab. Claimed state is saved on the device. */
@@ -184,6 +194,7 @@ export const COUPONS: Coupon[] = [
     description: 'Redeemable for 1 gift of your choice (no sleigh required).',
     finePrint: '*Must be redeemed before Santa finds out',
     passCode: GIFT_PASS_SYSTEM.codes.wishPass,
+    claimPhrase: GIFT_PASS_SYSTEM.claimPhrases.wishPass,
   },
   {
     id: 'coffee',
@@ -192,6 +203,7 @@ export const COUPONS: Coupon[] = [
     description: 'Redeem any time. Extra shot included, no judging your order.',
     finePrint: "*Valid only if you admit I'm the funnier friend",
     passCode: GIFT_PASS_SYSTEM.codes.coffee,
+    claimPhrase: GIFT_PASS_SYSTEM.claimPhrases.coffee,
   },
   {
     id: 'movie',
@@ -200,6 +212,7 @@ export const COUPONS: Coupon[] = [
     description: 'You choose the film. Even the bad one. Especially the bad one.',
     finePrint: '*Expires in 5 minutes unless you buy me snacks',
     passCode: GIFT_PASS_SYSTEM.codes.movie,
+    claimPhrase: GIFT_PASS_SYSTEM.claimPhrases.movie,
   },
   {
     id: 'dinner',
@@ -208,6 +221,7 @@ export const COUPONS: Coupon[] = [
     description: 'Dessert included. Naturally. Obviously. Non-negotiable.',
     finePrint: '*Sleigh tolls and elf gratuities not included',
     passCode: GIFT_PASS_SYSTEM.codes.dinner,
+    claimPhrase: GIFT_PASS_SYSTEM.claimPhrases.dinner,
   },
 ];
 
@@ -220,10 +234,10 @@ export const COUPON_TERMS: string[] = [
 
 /** How claiming works — shown as a numbered rule card on the Coupons tab. */
 export const COUPON_RULES: string[] = [
-  'Every coupon has a number (#01 to #04). When you want to use one, tell Aditya the number.',
-  'Once you redeem it here, it is stamped "Claimed" and marked as used — one use per coupon.',
-  'To claim, just say the magic words: "Redeeming coupon number __!" and watch it happen.',
-  'Coupons never expire, but the fine print still applies. Obviously.',
+  'Scratch or tap a pass to reveal its perk, then press Redeem Pass when you are ready.',
+  'Confirming the pass stamps it Redeemed and unlocks your personal Santa ki Badi Behen claim phrase.',
+  'Send Aditya the phrase shown on your receipt so he knows exactly which birthday privilege you accepted.',
+  'Each pass is one-use only, but the fine print still applies. Obviously.'
 ];
 
 export interface WheelPrize {
