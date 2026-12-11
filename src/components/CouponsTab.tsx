@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
 import ScratchCard from './ScratchCard';
 import RedeemModal from './RedeemModal';
-import { playTap } from '@/sounds';
+import { playCashRegister, playTap } from '@/sounds';
 import { COUPONS, COUPON_RULES, COUPON_TERMS, GIFT_PASS_SYSTEM, type Coupon } from '@/config';
 
-const STORAGE_KEY = 'birthday-gift-passes-v2';
+const STORAGE_KEY = 'birthday-gift-passes-v3';
 
 type Filter = 'all' | 'available' | 'claimed';
 
@@ -85,6 +85,7 @@ export default function CouponsTab() {
     };
     setClaims(nextClaims);
     saveClaims(nextClaims);
+    playCashRegister();
     setPendingCoupon(null);
     setRevealed((current) => new Set(current).add(pendingCoupon.id));
   };

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import fireConfetti from './confetti';
-import { playReveal, playTap } from '@/sounds';
+import { playScratch, playTap } from '@/sounds';
 import type { Coupon } from '@/config';
 
 interface ScratchCardProps {
@@ -74,7 +74,7 @@ export default function ScratchCard({
 
   const reveal = () => {
     if (revealed || claimed) return;
-    playReveal();
+    playScratch();
     fireConfetti(0.5, 0.55, 40);
     onReveal(coupon.id);
   };
