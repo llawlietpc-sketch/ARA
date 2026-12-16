@@ -31,7 +31,7 @@ export const BIRTHDAY_PHOTO = {
   src: '/friend-photo.jpg',
   alt: 'Two smiling dogs celebrating a happy birthday',
   eyebrow: 'North Pole evidence file',
-  title: 'Birthday energy: officially unleashed.',
+  title: 'Birthday energy: SORRYYY NO BUDGET FOR MUSICC.',
   closedCaption: 'Tap the evidence file to make it pop.',
   openCaption: 'Exhibit A has been opened. The dogs approve.',
   popupTitle: 'Happy Birthday!',
