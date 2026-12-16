@@ -105,7 +105,7 @@ export const NORTH_POLE_ALERT = {
 /** 6c. FACTS ABOUT YOUUU (BTW THE SANTA JOKES ARE MADE BY AI,SO PLZZ DON T BEAT ME FOR THEM ). */
 export const ROASTS: string[] = [
   'Light travels faster than sound, which is why you seemed bright until you spoke.!',
-  "Why does Santa only work one night a year? Because Santa ki badi behen handles the rest of the year's drama.",
+  " Congraculations you won a lifetime supply of pizza; they sent you one pizza and a shotgun.",
   'Age update: Officially senior enough to give Santa life advice.',
   'Warning: Approaching North Pole VIP status. Sleigh parking reserved for Santa ki badi behen.',
   'Statistically, you are now too old to understand new TikTok trends.',
