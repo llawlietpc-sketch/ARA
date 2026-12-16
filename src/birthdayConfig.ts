@@ -90,7 +90,7 @@ export const REJECT_TOASTS: string[] = [
   'Error 404: Youth not found',
   "Too slow! Even Santa can't stop the clock!",
   'Request denied by the North Pole High Court',
-  'Even a ₹22 Lakh RAM kit can't undo another year on Earth 💸🎂"',
+  'Even a ₹22 Lakh RAM kit can NOt undo another year on Earth 💸🎂"',
   'Aww, you really thought that would work? 💀',
 ];
 
