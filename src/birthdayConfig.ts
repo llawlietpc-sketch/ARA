@@ -91,7 +91,7 @@ export const REJECT_TOASTS: string[] = [
   "Too slow! Even Santa can't stop the clock!",
   'Request denied by the North Pole High Court',
   'Rejection failed. Birthday resistance is futile.',
-  'Elves are laughing at you right now',
+  'Aww, you really thought that would work? 💀',
 ];
 
 /** 6b. Fake North Pole loading alert copy. */
