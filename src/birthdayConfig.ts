@@ -103,7 +103,7 @@ export const NORTH_POLE_ALERT = {
 };
 
 /** 6c. FACTS ABOUT YOUUU (BTW THE SANTA JOKES ARE MADE BY AI,SO PLZZ DON T BEAT ME FOR THEM ). */
-export const ROASTS: string[] = [
+export const OASTS: string[] = [
   'Breaking News: Santa called — he wants his gift-giving title back, Santa ki badi behen!',
   "Why does Santa only work one night a year? Because Santa ki badi behen handles the rest of the year's drama.",
   'Age update: Officially senior enough to give Santa life advice.',
