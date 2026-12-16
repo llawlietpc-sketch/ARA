@@ -23,7 +23,7 @@ export const APP = {
   yourName: 'ADITYA',
   title: 'Happy Birthday, Alex!',
   /** Shown under the hero title on the Celebrate tab */
-  tagline: 'Another trip around the sun, and you are still my favorite person to laugh with.',
+  tagline: 'This web app is not perfect but i hope you enjoy itt.OPTIONAL-IF YOU LIKED IT TOO MUCH YOU CAN APPRECIATE THIS WORK BY SAYING THANK YOU AND GIFTING SMALL STUFF LIKE TEAMGROUP 384GB T-Create Master DDR5 6400MHz ECC RDIMM kit (A CHEAP RAM , ONLY COST 22LAKHS).IK I AM ASKING FOR TOO LITTLE .',
 };
 
 /** 2. Birthday photo source and all photo reveal captions. */
