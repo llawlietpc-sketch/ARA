@@ -109,7 +109,7 @@ export const ROASTS: string[] = [
   'Age update: Officially senior enough to give Santa life advice(hi , i am gemini , i had created this joke and responsible for it.me-uufff gemini your severs are gonna burn by someone soon...).',
   '"Santa budha ho gaya hai, par uski Sanki badi behan aaj bhi bachon jaise harakate karti hai! by CHAT GPT.',
   'Statistically, you are now too old to understand new TikTok trends.',
-  "You're not getting older, you're just increasing in collectible value (like an antique).",
+  "DECEMBER HAS 31 DAYS (Gemini and ChatGPT ran out of jokes, so I wrote a unique, unhinged, overdramatic, budget-friendly, slightly unbothered, and historically ancient fact for you.",
   'A cowboy rode into town on Friday, stayed three days, and left on Friday. How? His horse was named Friday.',
 ];
 
