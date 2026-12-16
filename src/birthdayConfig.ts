@@ -75,7 +75,7 @@ export const VIP_BADGE = 'Official Birthday of Aditya ,the dumbest person alive 
 /** 5b. Heartfelt birthday letter revealed after the candle wish. */
 export const BIRTHDAY_NOTE = `Dear Aditya,
 
-"Happiest of birthdays to you, Santa ki badi behen! 🎉 I hope today be your best day as tommorow is your funeral(all the best for ptm), may god bless you with MANY gifts to unwrap🎁 and plenty of cake to eat🎂(i dont have any budget for gift or cake , may your parent parcase themm) Have the best day ever… and plzzz thoda sa cake yaha bhi bhijwa dena!! 🍰".
+"Happiest of birthdays to you, Santa ki badi behen! 🎉 I hope today be your best day as tommorow is your funeral(all the best for ptm), may god bless you with MANY gifts to unwrap🎁 and plenty of cake to eat🎂(i dont have any budget for gift or cake , may your parent parcase themm in my behalf) Have the best day ever… and plzzz thoda sa cake yaha bhi bhijwa dena!! 🍰".
 
 Thank you for being the kind of friend who shows up — for the adventures, the dumb jokes, and the late-night talks that fix everything. Santa may deliver once a year, but you deliver chaos and joy all twelve months.
 
