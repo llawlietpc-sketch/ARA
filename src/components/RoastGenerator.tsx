@@ -28,7 +28,7 @@ export default function RoastGenerator() {
   return (
     <div className="w-full max-w-sm rounded-2xl border border-night-600 bg-night-800 p-5 text-center">
       <p className="font-display text-sm font-semibold uppercase tracking-widest text-coral-400">
-        Friendship & North Pole Roast
+        FUNN FACTS AND JOKES (AI is responsible for santa joke ,not me)
       </p>
       <div className="my-4 flex min-h-[5.5rem] items-center justify-center">
         {index !== null && (
