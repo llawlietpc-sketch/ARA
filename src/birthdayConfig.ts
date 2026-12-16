@@ -106,7 +106,7 @@ export const NORTH_POLE_ALERT = {
 export const ROASTS: string[] = [
   'Light travels faster than sound, which is why you seemed bright until you spoke.!',
   " Congraculations you won a lifetime supply of pizza; they sent you one pizza and a shotgun.",
-  'Age update: Officially senior enough to give Santa life advice.',
+  'Age update: Officially senior enough to give Santa life advice(hi , i am gemini , i had created this joke and responsible for it.me-uufff gemini your severs are gonna burn soon by santa'...).',
   'Warning: Approaching North Pole VIP status. Sleigh parking reserved for Santa ki badi behen.',
   'Statistically, you are now too old to understand new TikTok trends.',
   "You're not getting older, you're just increasing in collectible value (like an antique).",
