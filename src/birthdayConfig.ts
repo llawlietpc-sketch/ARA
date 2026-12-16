@@ -110,7 +110,7 @@ export const ROASTS: string[] = [
   '"Santa budha ho gaya hai, par uski 'Sanki' badi behan aaj bhi bachon jaise harakate karti hai! by CHAT GPT.',
   'Statistically, you are now too old to understand new TikTok trends.',
   "You're not getting older, you're just increasing in collectible value (like an antique).",
-  'Congrats on surviving another trip around the sun without adult supervision!',
+  'A cowboy rode into town on Friday, stayed three days, and left on Friday. How? His horse was named Friday.',
 ];
 
 export interface Memory {
