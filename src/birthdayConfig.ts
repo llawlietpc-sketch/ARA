@@ -41,7 +41,7 @@ export const BIRTHDAY_PHOTO = {
 /** 3. Life stats settings. Set birthDate to the friend's real birthday. */
 export const LIFE_STATS = {
   /** Her birthday as YYYY-MM-DD — drives the live counters */
-  birthDate: '2002-01-01',
+  birthDate: '2012-12-18',
   /** Estimated cups of chai/coffee per day of her life */
   chaiPerDay: 2,
   labels: {
