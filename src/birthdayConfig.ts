@@ -45,9 +45,9 @@ export const LIFE_STATS = {
   /** Estimated cups of chai/coffee per day of her life */
   chaiPerDay: 2,
   labels: {
-    days: 'Days Survived',
+    days: 'Days Survived BY YOU',
     chai: 'Cups of Chai / Coffee',
-    authority: 'Badi Behen Authority Level',
+    authority: 'Authority Level',
   },
 };
 
