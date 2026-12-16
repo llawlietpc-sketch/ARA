@@ -80,9 +80,7 @@ export const BIRTHDAY_NOTE = `Dear Aditya,
 Thank you for being the kind of friend who shows up — for the adventures, the dumb jokes, and the late-night talks that fix everything. Santa may deliver once a year, but you deliver chaos and joy all twelve months.
 
 Here is to another year of you being absolutely, unapologetically you.
-
-Love,
-Jamie`;
+`;
 
 /** 6a. Red Reject Birthday alert messages. */
 export const REJECT_TOASTS: string[] = [
