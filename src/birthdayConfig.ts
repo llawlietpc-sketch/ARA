@@ -198,9 +198,9 @@ export const GIFT_PASS_SYSTEM = {
 /** 8b. Four gift pass perks and their humorous fine print. */
 export const COUPONS: Coupon[] = [
   {
-    id: 'wish-pass',
-    emoji: '🎅👑',
-    title: 'Official "Santa ki Badi Behen" Wish Pass',
+    id: 'Argument Surrender',
+    emoji: '🏳️',
+    title: '',
     description: 'Redeemable for 1 gift of your choice (no sleigh required).',
     finePrint: '*Must be redeemed before Santa finds out',
     passCode: GIFT_PASS_SYSTEM.codes.wishPass,
