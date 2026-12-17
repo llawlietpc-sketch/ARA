@@ -200,9 +200,8 @@ export const COUPONS: Coupon[] = [
   {
     id: 'Argument Surrender',
     emoji: '🏳️',
-    title: '',
-    description: 'Redeemable for 1 gift of your choice (no sleigh required).',
-    finePrint: '*Must be redeemed before Santa finds out',
+    title: 'Instant Argument Surrender',
+    description: 'Play this during any fight or debate. Even if I am 100% right, I will say "sorry, my bad" and drop the whole thing immediately..',
     passCode: GIFT_PASS_SYSTEM.codes.wishPass,
     claimPhrase: GIFT_PASS_SYSTEM.claimPhrases.wishPass,
   },
