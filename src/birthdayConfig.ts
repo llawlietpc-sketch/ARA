@@ -145,10 +145,10 @@ export const MEMORIES: Memory[] = [
     date: '9 december 2026',
   },
   {
-    emoji: '😂',
-    title: 'The Inside Joke',
+    emoji: '🙏',
+    title: 'sorry',
     caption:
-      'It is not even funny anymore. That is exactly why we still laugh at it every single time.',
+      'Sorry no more budget for putting memories.Now i am out of brain cells and lazy to write anything more.I AM SORRY FROM CHAT GPT AND GEMINI BEHALFS WHO HAD WROTTEN ALL THE ROAST AND SANTA STUFF AND IF YOU WANT TO CAN BURN THEIR SEVERS',
     date: 'Always',
   },
   {
