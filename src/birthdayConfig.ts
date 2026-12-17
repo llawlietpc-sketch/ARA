@@ -54,19 +54,10 @@ export const LIFE_STATS = {
 /** 4. Secret Vault passcode, hint, and hidden letter. */
 export const SECRET_VAULT = {
   title: 'Top Secret North Pole File (Locked)',
-  passcode: '1234',
-  hint: 'Hint: 1-2-3-4… even the elves could guess it. Try her birth year for bonus style points.',
+  passcode: 'Ara',
+  hint: 'Hint:sry i dont have budget for it.(secret))',
   letter: `CLASSIFIED — CLEARANCE LEVEL: BADI BEHEN
-
-This file confirms what the North Pole has suspected all along:
-
-1. Santa does not run Christmas. He delegates it to his big sister.
-2. The naughty list is actually just a list of people who annoyed her.
-3. Reindeer fly out of pure respect.
-
-Reward for opening this file: one unlimited VIP letter of appreciation —
-you are, and always will be, the official Santa ki Badi Behen.
-Handle with cake.`,
+loll i don t have budget for it , but i will hold it for suspense hehehehhehheh`,
 };
 
 /** 5a. VIP badge text under the main heading. */
