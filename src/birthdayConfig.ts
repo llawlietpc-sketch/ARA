@@ -75,11 +75,11 @@ export const VIP_BADGE = 'Official Birthday of Aditya ,the dumbest person alive 
 /** 5b. Heartfelt birthday letter revealed after the candle wish. */
 export const BIRTHDAY_NOTE = `Dear Aditya,
 
-"Happiest of birthdays to you, Santa ki badi behen! 🎉 I hope today be your best day as tommorow is your funeral(all the best for ptm), may god bless you with MANY gifts to unwrap🎁 and plenty of cake to eat🎂(i dont have any budget for gift or cake , may your parent parcase themm in my behalf) Have the best day ever… and plzzz thoda sa cake yaha bhi bhijwa dena!! 🍰".
+"Happiest of birthdays to you, Santa ki badi behen! 🎉 its pretty hilarious that today is your birthday as well as funeral(all the best for ptm), may god bless you with MANY gifts to unwrap🎁 and plenty of cake to eat🎂(i dont have any budget for gift or cake , may your parent parcase themm in my behalf) Have the best day ever… and plzzz thoda sa cake yaha bhi bhijwa dena!! 🍰".
 
 "A gentle reminder: apne funeral mein zaroor bulana! 💀🙏 Aur menu mein chowmein, manchurian aur pizza bhi add kar dena 🍜🍕 — plus ek DJ bhi gaano ke liye! 🎶💃"
 
-At last thank you , its been always funn to talk to you , hopes a good future ahead with lotss of achievements(i still wanted to know the startup ideayou had thought , so i could steal them , jkk).
+At last thank you , its been always funn to talk to you , hopes a good future ahead with lotss of achievements(i still wanted to know the startup ideayou had thought , so i could steal them , jkk)IK i am wishing one or may be 2 day early .
 `;
 
 /** 6a. Red Reject Birthday alert messages. */
@@ -124,11 +124,11 @@ export interface Memory {
 /** 7. Memories and inside jokes for the flip-card deck. */
 export const MEMORIES: Memory[] = [
   {
-    emoji: '🍕',
-    title: 'The Great Pizza Incident',
+    emoji: '💀',
+    title: 'DO YOU REMEMBER THIS',
     caption:
-      'Remember when we tried to split "the perfect" pizza and somehow invented the concept of topping anarchy? Never change.',
-    date: 'Summer 2023',
+      'Remember when you beat me for seriously no reson , like i got beaten for merely  my existence , i atlest need extra chocolate for compensation.Gentle remender 25th december is chrismas',
+    date: 'i dont remember',
   },
   {
     emoji: '🚗',
