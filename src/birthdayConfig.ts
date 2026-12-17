@@ -269,8 +269,8 @@ export const WHEEL_PRIZES: WheelPrize[] = [
     color: '#facc15',
   },
   {
-    label: 'Order dessert and review it like a dramatic food critic',
-    emoji: '🍰',
+    label: 'Impersonate another player in a fuuny way until the group guesses who it is',
+    emoji: '🎭',
     color: '#22c55e',
   },
   {
