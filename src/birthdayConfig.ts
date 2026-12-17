@@ -284,8 +284,8 @@ export const WHEEL_PRIZES: WheelPrize[] = [
     color: '#38bdf8',
   },
   {
-    label: 'Wildcard: obey one harmless North Pole command',
-    emoji: '🃏',
+    label: 'Ultimate Power Card: You can give any dare of your choice to anyone playing. No backing out, no excuses—use this power wisely ',
+    emoji: '👑',
     color: '#a78bfa',
   },
 ];
