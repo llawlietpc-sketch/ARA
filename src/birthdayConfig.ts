@@ -148,7 +148,7 @@ export const MEMORIES: Memory[] = [
     emoji: '🙏',
     title: 'sorry',
     caption:
-      'Sorry no more budget for putting memories.Now i am out of brain cells and lazy to write anything more.I AM SORRY FROM CHAT GPT AND GEMINI BEHALFS WHO HAD WROTTEN ALL THE ROAST AND SANTA STUFF AND IF YOU WANT TO CAN BURN THEIR SEVERS',
+      'Sorry, no more budget for adding memories. I am officially out of brain cells and too lazy to write anything else!  Also, sorry on behalf of ChatGPT and Gemini who wrote all the roasts and Santa stuff—feel free to burn their servers if you want! 🔥(i could give you petrol and lighter for free)',
     date: 'Always',
   },
   {
