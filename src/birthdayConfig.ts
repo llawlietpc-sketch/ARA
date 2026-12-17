@@ -131,7 +131,7 @@ export const MEMORIES: Memory[] = [
     date: 'i dont remember',
   },
   {
-    emoji: '🚗',
+    emoji: '💸',
     title: 'Road Trip Radio',
     caption:
       'That one song played on repeat for 4 hours and we still are not sorry. The car karaoke era was unmatched.',
@@ -155,7 +155,7 @@ export const MEMORIES: Memory[] = [
     emoji: '🎅👑',
     title: 'The Legend of Santa ki Badi Behen',
     caption:
-      'The day the nickname was born, history was made, and Santa officially got a big sister to answer to. Neither of us remembers who started it — both of us refuse to stop. Long live the legend. 🎅👑',
+      'The day the nickname was born, history was made, and Santa officially got a big sister to answer to.ESpecial thanks to your partner, like this app whole theme is santa 🎅👑',
     date: 'Since Forever',
   },
 ];
