@@ -20,7 +20,7 @@
 /** 1. Personal identity and the home-page introduction. */
 export const APP = {
   friendName: 'ASHMI',
-  yourName: 'ARA',
+  yourName: 'Aditya',
   title: 'Happy Birthday, ASHMI!',
   /** Shown under the hero title on the Celebrate tab */
   tagline: 'This app isnt perfect, but I hope you enjoy ittt! 🎉.OPTIONAL-IF YOU LIKED IT TOO MUCH YOU CAN APPRECIATE THIS WORK BY SAYING THANK YOU AND GIFTING something SMALL LIKE TEAMGROUP 384GB T-Create Master DDR5 6400MHz ECC RDIMM kit (A CHEAP RAM , ONLY COST 22LAKHS).IK I AM ASKING FOR way TOO LITTLE😇 .',
