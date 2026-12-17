@@ -264,7 +264,7 @@ export const WHEEL_PRIZES: WheelPrize[] = [
     color: '#f97316',
   },
   {
-    label: 'Let the birthday friend choose your profile picture for 10 minutes',
+    label: 'Let YOUR friend choose your profile picture for 10 minutes',
     emoji: '🖼️',
     color: '#facc15',
   },
