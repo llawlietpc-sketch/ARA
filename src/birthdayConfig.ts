@@ -137,12 +137,12 @@ export const MEMORIES: Memory[] = [
       'During tribal masks activity in maths period , idk why i asked for money to share my design and its more funny that someone (probably dumb , spoiled and lack of finance -written by chat gpt) got ready to give 50 rupees like guys see its your parents hardwork money , dont waste it',
     date: '25 december 2026',
   },
-  {
+{
     emoji: '🙌 💯',
     title: 'Masterpiece created by you',
     caption:
       'I wanted to say thank you for your wonderful poster that you gave me in my birthday , i really loved ittt.Its was one of the reason to create this app.In the Celebrate section, Hours Wasted shows 3,443 hours—basically every hour you have  lived except the 30 minutes you spent on the poster. In simple language, your whole life is a waste except those 30 minutes... jkkk! 😭 You are actually doing great, dont let this fake calculator bully you!',
-    date: '9 december 2026,
+    date: '9 december 2026',
   },
   {
     emoji: '😂',
