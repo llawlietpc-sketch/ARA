@@ -52,14 +52,7 @@ export const LIFE_STATS = {
 };
 
 /** 4. Secret Vault passcode, hint, and hidden letter. */
-export const SECRET_VAULT = {
-  title: 'Top Secret North Pole File (Locked)',
-  passcode: 'Ara',
-  hint: 'Hint: Sry, I do not have budget for it. (Secret)',
-  letter: `CLASSIFIED — CLEARANCE LEVEL: BADI BEHEN
 
-Lol, I don't have budget for it, but I'll hold it for suspense hehehehhehheh`,
-};
 
 /** 5a. VIP badge text under the main heading. */
 export const VIP_BADGE = 'Official Birthday of Aditya ,the dumbest person alive 🎅👑';
