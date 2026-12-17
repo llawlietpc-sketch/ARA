@@ -54,7 +54,7 @@ export const LIFE_STATS = {
 /** 4. Secret Vault passcode, hint, and hidden letter. */
 export const SECRET_VAULT = {
   title: 'Top Secret North Pole File (Locked)',
-  passcode: 'aradhaya',
+  passcode: '7678',
   hint: 'Hint: Sry, I do not have budget for it. (Secret)',
   letter: `CLASSIFIED — CLEARANCE LEVEL: BADI BEHEN
 
