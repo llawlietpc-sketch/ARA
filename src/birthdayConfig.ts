@@ -132,7 +132,7 @@ export const MEMORIES: Memory[] = [
   },
   {
     emoji: '💸',
-    title: 'Road Trip Radio',
+    title: '50 rupee tragity',
     caption:
       'That one song played on repeat for 4 hours and we still are not sorry. The car karaoke era was unmatched.',
     date: 'March 2024',
