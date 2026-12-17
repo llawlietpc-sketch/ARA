@@ -134,7 +134,7 @@ export const MEMORIES: Memory[] = [
     emoji: '💸',
     title: '50 rupee tragity',
     caption:
-      'That one song played on repeat for 4 hours and we still are not sorry. The car karaoke era was unmatched.',
+      'During tribal masks activity in maths period , idk why i asked for money to share my design and its more funny that someone (probably dumb , spoiled and lack of finance -written by chat gpt) got ready to give 50 rupees like guys see its your parents hardwork money , dont waste it',
     date: '25 december 2026',
   },
   {
