@@ -141,7 +141,7 @@ export const MEMORIES: Memory[] = [
     emoji: '🙌 💯',
     title: 'Masterpiece created by you',
     caption:
-      'I wanted to say thank you for your wonderful poster that you gave me in my birthday , i really loved ittt.Its was one of the reason to create this app.In the Celebrate section, "Hours Wasted" shows 3,443 hours—basically every hour you have  lived except the 30 minutes you spent on the poster. In simple language, your whole life is a waste except those 30 minutes... jkkk! 😭 You are actually doing great, dont let this fake calculator bully you! ',
+      'I wanted to say thank you for your wonderful poster that you gave me in my birthday , i really loved ittt.Its was one of the reason to create this app.In the Celebrate section, Hours Wasted shows 3,443 hours—basically every hour you have  lived except the 30 minutes you spent on the poster. In simple language, your whole life is a waste except those 30 minutes... jkkk! 😭 You are actually doing great, dont let this fake calculator bully you! ',
     date: '9 december 2026,
   },
   {
