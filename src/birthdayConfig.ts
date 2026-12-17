@@ -141,7 +141,7 @@ export const MEMORIES: Memory[] = [
     emoji: '🙌 💯',
     title: 'Masterpiece created by you',
     caption:
-      'The night we promised "one more level" and the sun came up instead. Zero regrets, mild dehydration.',
+      'I wanted to say thank you for your wonderful poster that you gave me in my birthday , i really loved ittt.Its was one of the reason to create this app.IN the ',
     date: 'August 2024',
   },
   {
