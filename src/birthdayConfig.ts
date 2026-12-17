@@ -245,7 +245,7 @@ export const COUPON_TERMS: string[] = [
 export const COUPON_RULES: string[] = [
   'Scratch or tap a pass to reveal its perk, then press Redeem Pass when you are ready.',
   'Confirming the pass stamps it Redeemed and unlocks your personal Santa ki Badi Behen claim phrase.',
-  'Send Aditya the phrase shown on your receipt so he knows exactly which birthday privilege you accepted.',
+  'Tell me the phrase shown on your receipt so i could knows exactly which birthday privilege you accepted.',
   'Each pass is one-use only, but the fine print still applies. Obviously.'
 ];
 
