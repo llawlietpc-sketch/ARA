@@ -56,7 +56,7 @@ export const SECRET_VAULT = {
   title: 'Top Secret North Pole File (Locked)',
   passcode: '7678',
   hint: 'Hint: Sry, I do not have budget for it. (Secret)',
-  letter: `CLASSIFIED — CLEARANCE LEVEL: BADI BEHEN
+  letter: `CLASSIFIED — CLEARANCE LEVEL: anonymous
 
 Lol, I don't have budget for it, but I'll hold it for suspense hehehehhehheh`,
 };
