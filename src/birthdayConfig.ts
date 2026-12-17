@@ -279,8 +279,8 @@ export const WHEEL_PRIZES: WheelPrize[] = [
     color: '#f472b6',
   },
   {
-    label: 'Give Santa ki badi behen a 30-second acceptance speech',
-    emoji: '🏆',
+    label: 'Pretend a pillow is a crush and give a 30-second pep talk',
+    emoji: '🤡',
     color: '#38bdf8',
   },
   {
