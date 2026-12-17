@@ -49,7 +49,7 @@ export default function WheelTab() {
           Dare Time
         </p>
         <h2 className="font-display mt-1 text-3xl font-bold text-paper">
-          Spin the Dare Wheel 🔥
+          Spin the Dare Wheel (with friends) 🔥
         </h2>
         <p className="font-body mt-1.5 text-sm text-silver/70">
           No escaping. No excuses. The wheel decides your fate.
