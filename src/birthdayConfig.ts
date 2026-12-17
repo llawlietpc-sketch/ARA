@@ -62,7 +62,7 @@ Lol, I don't have budget for it, but I'll hold it for suspense hehehehhehheh`,
 };
 
 /** 5a. VIP badge text under the main heading. */
-export const VIP_BADGE = 'Official Birthday of Ashmi ,the dumbest person alive 🎅👑';
+export const VIP_BADGE = 'Official Birthday of Ashmi ,the dumbest person alive after me 🎅👑';
 
 /** 5b. Heartfelt birthday letter revealed after the candle wish. */
 export const BIRTHDAY_NOTE = `Dear Ashmi,
