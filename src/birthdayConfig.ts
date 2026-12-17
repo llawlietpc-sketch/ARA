@@ -46,7 +46,7 @@ export const LIFE_STATS = {
   chaiPerDay: 9999,
   labels: {
     days: 'Days Survived BY YOU',
-    chai: 'Hour wasted',
+    chai: 'Hour wasted by you',
     authority: 'Authority Level',
   },
 };
