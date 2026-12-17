@@ -259,8 +259,10 @@ export interface WheelPrize {
 /** 9. Six Dare Time challenges and their wedge colors. */
 export const WHEEL_PRIZES: WheelPrize[] = [
   {
-    label: 'Send a voice note explaining Santa\'s HR complaint',
-    emoji: '🎙️',
+    label: 'Say "pickles" at the end of every sentence until your turn comes back around.
+
+',
+    emoji: '🔁',
     color: '#f97316',
   },
   {
