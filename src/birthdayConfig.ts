@@ -43,7 +43,7 @@ export const LIFE_STATS = {
   /** Her birthday as YYYY-MM-DD — drives the live counters */
   birthDate: '2012-12-19',
   /** Estimated cups of chai/coffee per day of her life */
-  chaiPerDay: 24,
+  chaiPerDay: 24.5,
   labels: {
     days: 'Days Survived BY YOU',
     chai: 'Hour wasted by you',
