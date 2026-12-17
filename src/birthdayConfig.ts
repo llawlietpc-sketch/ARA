@@ -228,7 +228,7 @@ export const COUPONS: Coupon[] = [
     id: 'Doubt-Clearing',
     emoji: '📚',
     title: 'Emergency Doubt-Clearing Pass',
-    description: 'Ask any doubt, any subject. I will explain it(it can be related to any topic and if based ona chapter i will take time',
+    description: 'Ask any doubt, any subject. I will explain it(it can be related to any topic and if based ona chapter i will take time)',
     finePrint: '*Sleigh tolls and elf',
     passCode: GIFT_PASS_SYSTEM.codes.dinner,
     claimPhrase: GIFT_PASS_SYSTEM.claimPhrases.dinner,
