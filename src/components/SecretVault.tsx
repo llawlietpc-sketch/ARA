@@ -37,7 +37,7 @@ export default function SecretVault() {
               <p className="font-display text-base font-semibold text-paper">
                 {SECRET_VAULT.title}
               </p>
-              <p className="font-body text-xs text-silver/70">Clearance: Badi Behen only</p>
+              <p className="font-body text-xs text-silver/70">Clearance: anonymous</p>
             </div>
           </div>
           <div className="mt-4 flex gap-2">
