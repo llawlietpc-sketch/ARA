@@ -219,7 +219,7 @@ export const COUPONS: Coupon[] = [
     id: 'DARE',
     emoji: '🍿',
     title: 'Certified Dare Pass 🔥',
-    description: 'Valid for 1 dare of your choice—no backing out, no crying. Only rule: won''t get me suspended from school and nothing that costs more than ₹0..',
+    description: 'Valid for 1 dare of your choice—no backing out, no crying. Only rule: wont get me suspended from school and nothing that costs more than ₹0..',
     finePrint: '*Expires in 5 minutes unless you buy me snacks',
     passCode: GIFT_PASS_SYSTEM.codes.movie,
     claimPhrase: GIFT_PASS_SYSTEM.claimPhrases.movie,
