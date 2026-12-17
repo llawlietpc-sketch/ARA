@@ -62,10 +62,10 @@ Lol, I don't have budget for it, but I'll hold it for suspense hehehehhehheh`,
 };
 
 /** 5a. VIP badge text under the main heading. */
-export const VIP_BADGE = 'Official Birthday of Aditya ,the dumbest person alive 🎅👑';
+export const VIP_BADGE = 'Official Birthday of Ashmi ,the dumbest person alive 🎅👑';
 
 /** 5b. Heartfelt birthday letter revealed after the candle wish. */
-export const BIRTHDAY_NOTE = `Dear Aditya,
+export const BIRTHDAY_NOTE = `Dear Ashmi,
 
 "Happiest of birthdays to you, Santa ki badi behen! 🎉 its pretty hilarious that today is your birthday as well as funeral(all the best for ptm), may god bless you with MANY gifts to unwrap🎁 and plenty of cake to eat🎂(i dont have any budget for gift or cake , may your parent parcase themm in my behalf) Have the best day ever… and plzzz thoda sa cake yaha bhi bhijwa dena!! 🍰".
 
