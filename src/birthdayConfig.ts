@@ -138,7 +138,7 @@ export const MEMORIES: Memory[] = [
     date: '25 december 2026',
   },
   {
-    emoji: '🎮',
+    emoji: '🙌 💯',
     title: '2 A.M. Game Marathon',
     caption:
       'The night we promised "one more level" and the sun came up instead. Zero regrets, mild dehydration.',
