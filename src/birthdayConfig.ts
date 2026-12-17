@@ -211,7 +211,7 @@ export const COUPONS: Coupon[] = [
     emoji: '🖋️',
     title: 'Emergency Pen Loan (No Interest)',
     description: 'One free blue/black pen borrow. You dont even have to return it immediately but need to return it.',
-    finePrint: "*Valid only if you admit I'm the funnier friend",
+    finePrint: "*Valid only if you admit I'm the smarter friend",
     passCode: GIFT_PASS_SYSTEM.codes.coffee,
     claimPhrase: GIFT_PASS_SYSTEM.claimPhrases.coffee,
   },
